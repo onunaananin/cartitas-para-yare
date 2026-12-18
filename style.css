@@ -184,7 +184,49 @@ h1 span {
     h1 {
         font-size: 39px;
     }
+/* CARTA QUE SALE DEL SOBRE */
 
+.sobre {
+    overflow: visible;
+}
+
+.carta-saliendo {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    width: 180px;
+    height: 115px;
+    padding: 12px;
+    background: #fff8ed;
+    border: 1px solid #e3d4c3;
+    box-shadow: 2px 3px 8px #8b796344;
+    z-index: 1;
+    transform: translateX(-50%);
+    transition: transform 1s ease;
+}
+
+.carta-contenido {
+    font-family: Georgia, serif;
+    color: #80645e;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.carta-contenido p:first-child {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.carta-contenido span {
+    display: block;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.sobre-contenedor.abierto .carta-saliendo {
+    transform: translate(-50%, -110px) rotate(-3deg);
+}
     .dedicatoria {
         font-size: 15px;
     }
