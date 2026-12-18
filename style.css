@@ -225,9 +225,6 @@ h1 span {
 }
 
 .sobre-contenedor.abierto .carta-saliendo {
+    z-index: 5;
     transform: translate(-50%, -110px) rotate(-3deg);
-}
-    .dedicatoria {
-        font-size: 15px;
-    }
 }
