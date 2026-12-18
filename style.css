@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -60,10 +61,14 @@ h1 span {
 }
 
 /* SOBRE */
+
 .sobre-contenedor {
     margin-top: 45px;
     cursor: pointer;
     transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .sobre-contenedor:hover {
@@ -74,6 +79,7 @@ h1 span {
     position: relative;
     width: 220px;
     height: 145px;
+    flex-shrink: 0;
     background: #d6a6a0;
     border: 1px solid #b47e79;
     box-shadow: 3px 6px 12px #8b796344;
@@ -82,18 +88,26 @@ h1 span {
 
 .solapa {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background: #c58f8a;
     clip-path: polygon(0 0, 100% 0, 50% 65%);
-    z-index: 1;
+    z-index: 2;
+    transition: transform 0.7s ease;
+    transform-origin: top center;
 }
 
 .bolsillo {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background: #dbaea6;
     clip-path: polygon(0 35%, 50% 75%, 100% 35%, 100% 100%, 0 100%);
-    z-index: 2;
+    z-index: 3;
 }
 
 .sello {
@@ -110,8 +124,17 @@ h1 span {
     align-items: center;
     justify-content: center;
     font-size: 23px;
-    z-index: 3;
+    z-index: 4;
     box-shadow: 1px 2px 5px #75504b55;
+    transition: opacity 0.4s ease;
+}
+
+.sobre-contenedor.abierto .solapa {
+    transform: rotateX(180deg);
+}
+
+.sobre-contenedor.abierto .sello {
+    opacity: 0;
 }
 
 .texto-sobre {
