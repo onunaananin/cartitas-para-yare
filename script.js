@@ -1,17 +1,17 @@
 
 const sobre = document.getElementById("abrirSobre");
+const textoSobre = sobre.querySelector(".texto-sobre");
 
 sobre.addEventListener("click", function () {
-    sobre.innerHTML = `
-        <span class="corazon">♥</span>
-        <span class="texto-sobre">Muy pronto, mi niña...</span>
-    `;
 
-    sobre.style.transform = "scale(1.08) rotate(-3deg)";
+    if (sobre.classList.contains("abierto")) {
+        return;
+    }
 
-    setTimeout(() => {
-        sobre.style.transform = "scale(1)";
-    }, 300);
+    sobre.classList.add("abierto");
+
+    textoSobre.textContent = "Una carta para ti, mi niña 🤍";
+
 });
 
 
