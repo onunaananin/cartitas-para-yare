@@ -1,8 +1,4 @@
 
-/* =================================
-   1. CONFIGURACIÓN GENERAL
-================================= */
-
 * {
     margin: 0;
     padding: 0;
@@ -19,10 +15,6 @@ body {
     color: #55443d;
     font-family: Georgia, serif;
 }
-
-/* =================================
-   2. PORTADA
-================================= */
 
 .portada {
     position: relative;
@@ -68,12 +60,12 @@ h1 span {
     max-width: 340px;
 }
 
-/* =================================
-   3. CONTENEDOR DEL SOBRE
-================================= */
+/* SOBRE */
 
 .sobre-contenedor {
+    position: relative;
     margin-top: 45px;
+    width: 280px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -88,10 +80,6 @@ h1 span {
     isolation: isolate;
 }
 
-/* =================================
-   4. CUERPO DEL SOBRE
-================================= */
-
 .parte-trasera {
     position: absolute;
     inset: 0;
@@ -101,38 +89,76 @@ h1 span {
     z-index: 1;
 }
 
-/* =================================
-   5. CARTA
-================================= */
+.bolsillo {
+    position: absolute;
+    inset: 0;
+    background: #d6a6a0;
+    clip-path: polygon(
+        0 35%,
+        50% 75%,
+        100% 35%,
+        100% 100%,
+        0 100%
+    );
+    z-index: 4;
+}
+
+.solapa {
+    position: absolute;
+    inset: 0;
+    background: #c58f8a;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    backface-visibility: hidden;
+    z-index: 5;
+    transition: transform 0.8s ease;
+}
+
+.sello {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #a96e75;
+    color: #fff4e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    z-index: 6;
+    box-shadow: 1px 2px 5px #75504b55;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* CARTA FUERA DEL SOBRE */
 
 .carta-saliendo {
     position: absolute;
+    left: 50%;
+    top: 20px;
     width: 190px;
     height: 120px;
-    left: 50%;
-    bottom: 5px;
-
+    padding: 12px;
     background: #fff8ed;
     border: 1px solid #e3d4c3;
     box-shadow: 2px 3px 8px #8b796344;
 
-    padding: 12px;
-
-    transform: translateX(-50%);
-    transform-origin: center bottom;
-
+    transform: translate(-50%, 0);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-
     z-index: 2;
 
     transition:
-        transform 0.9s ease,
-        opacity 0.5s ease,
-        height 0.8s ease,
+        top 0.9s ease,
         width 0.8s ease,
-        bottom 0.8s ease,
+        height 0.8s ease,
+        transform 0.8s ease,
+        opacity 0.5s ease,
         visibility 0s linear 0.9s;
 }
 
@@ -155,88 +181,7 @@ h1 span {
     font-style: italic;
 }
 
-/* =================================
-   6. BOLSILLO DEL SOBRE
-================================= */
-
-.bolsillo {
-    position: absolute;
-    inset: 0;
-    background: #d6a6a0;
-
-    clip-path: polygon(
-        0 35%,
-        50% 75%,
-        100% 35%,
-        100% 100%,
-        0 100%
-    );
-
-    z-index: 4;
-    pointer-events: none;
-}
-
-/* =================================
-   7. SOLAPA
-================================= */
-
-.solapa {
-    position: absolute;
-    inset: 0;
-
-    background: #c58f8a;
-
-    clip-path: polygon(
-        0 0,
-        100% 0,
-        50% 65%
-    );
-
-    transform-origin: top center;
-    transform: rotateX(0deg);
-
-    backface-visibility: hidden;
-
-    z-index: 5;
-
-    transition: transform 0.8s ease;
-}
-
-/* =================================
-   8. SELLO
-================================= */
-
-.sello {
-    position: absolute;
-    top: 48%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    width: 43px;
-    height: 43px;
-    border-radius: 50%;
-
-    background: #a96e75;
-    color: #fff4e8;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 23px;
-    z-index: 6;
-
-    box-shadow: 1px 2px 5px #75504b55;
-
-    transition:
-        opacity 0.4s ease,
-        transform 0.4s ease;
-}
-
-/* =================================
-   9. ABRIR EL SOBRE
-================================= */
+/* ABRIR SOBRE */
 
 .sobre-contenedor.abierto .sello {
     opacity: 0;
@@ -249,34 +194,25 @@ h1 span {
 }
 
 .sobre-contenedor.abierto .carta-saliendo {
-    visibility: visible;
+    top: -55px;
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
-
-    bottom: 75px;
-    z-index: 3;
-
-    transform: translateX(-50%) rotate(-3deg);
+    z-index: 7;
+    transform: translate(-50%, 0) rotate(-3deg);
 }
 
-/* =================================
-   10. DESPLEGAR LA CARTA
-================================= */
+/* DESPLEGAR CARTA */
 
 .carta-saliendo.desplegada {
+    top: -180px;
     width: 280px;
     height: 350px;
-
-    bottom: 65px;
-
-    transform: translateX(-50%) rotate(0deg);
-
-    z-index: 7;
+    transform: translate(-50%, 0) rotate(0deg);
+    z-index: 8;
 }
 
-/* =================================
-   11. TEXTOS
-================================= */
+/* TEXTOS */
 
 .texto-sobre {
     margin-top: 15px;
@@ -292,9 +228,7 @@ h1 span {
     color: #98766d;
 }
 
-/* =================================
-   12. DECORACIONES
-================================= */
+/* DECORACIONES */
 
 .decoracion {
     position: absolute;
@@ -320,12 +254,9 @@ h1 span {
     left: 55px;
 }
 
-/* =================================
-   13. MÓVILES
-================================= */
+/* MÓVILES */
 
 @media (max-width: 600px) {
-
     body {
         padding: 15px;
     }
