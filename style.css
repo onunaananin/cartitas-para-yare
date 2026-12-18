@@ -1,91 +1,314 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+/* =================================
+   1. CONFIGURACIÓN GENERAL
+================================= */
 
-    <title>Un pequeño universo para Yare 🤍</title>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <link rel="stylesheet" href="style.css">
-</head>
+body {
+    min-height: 100vh;
+    background: #e9dfd2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: #55443d;
+    font-family: Georgia, serif;
+}
 
-<body>
+/* =================================
+   2. PORTADA
+================================= */
 
-    <main class="portada">
+.portada {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    min-height: 650px;
+    padding: 75px 30px;
+    background: #f8f0e5;
+    border: 1px solid #d8c8b5;
+    box-shadow: 5px 8px 25px #8b796344;
+    text-align: center;
 
-        <!-- DECORACIONES -->
-        <span class="decoracion decoracion-1">✿</span>
-        <span class="decoracion decoracion-2">♡</span>
-        <span class="decoracion decoracion-3">✧</span>
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
-        <!-- TITULO -->
-        <p class="pequeno-titulo">
-            UN LUGAR HECHO CON AMOR
-        </p>
+    overflow: visible;
+}
 
-        <h1>
-            Un pequeño universo<br>
-            <span>para Yare</span>
-        </h1>
+.pequeno-titulo {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    color: #9b7770;
+}
 
-        <!-- DEDICATORIA -->
-        <p class="dedicatoria">
-            Doce pedacitos de mi corazón,
-            escritos especialmente para ti.
-        </p>
+h1 {
+    font-size: clamp(38px, 8vw, 58px);
+    line-height: 1.2;
+    font-weight: normal;
+    transform: rotate(-2deg);
+}
 
-        <!-- SOBRE INTERACTIVO -->
-        <div class="sobre-contenedor" id="abrirSobre">
+h1 span {
+    color: #a96e75;
+    font-style: italic;
+}
 
-            <div class="sobre" id="sobre">
+.dedicatoria {
+    margin-top: 30px;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 340px;
+}
 
-                <!-- CARTA QUE SALE -->
-                <div class="carta-saliendo" id="carta">
+/* =================================
+   3. CONTENEDOR DEL SOBRE
+================================= */
 
-                    <div class="carta-contenido">
+.sobre-contenedor {
+    margin-top: 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
-                        <p>Para mi niña:</p>
+.sobre {
+    position: relative;
+    width: 220px;
+    height: 145px;
+    flex-shrink: 0;
 
-                        <p>
-                            Hay un pequeño universo
-                            que quiero compartir contigo.
-                        </p>
+    background: #d6a6a0;
+    border: 1px solid #b47e79;
+    box-shadow: 3px 6px 12px #8b796344;
 
-                        <span>Con amor, Gael 🤍</span>
+    overflow: visible;
+    perspective: 800px;
+}
 
-                    </div>
+/* =================================
+   4. PARTE TRASERA
+================================= */
 
-                </div>
+.parte-trasera {
+    position: absolute;
+    inset: 0;
+    background: #c58f8a;
+    z-index: 1;
+}
 
-                <!-- PARTE TRASERA DEL SOBRE -->
-                <div class="parte-trasera"></div>
+/* =================================
+   5. CARTA QUE SALE
+================================= */
 
-                <!-- SOLAPA -->
-                <div class="solapa"></div>
+.carta-saliendo {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
 
-                <!-- BOLSILLO -->
-                <div class="bolsillo"></div>
+    width: 180px;
+    height: 115px;
+    padding: 12px;
 
-                <!-- SELLO -->
-                <div class="sello">♥</div>
+    background: #fff8ed;
+    border: 1px solid #e3d4c3;
+    box-shadow: 2px 3px 8px #8b796344;
 
-            </div>
+    z-index: 2;
 
-            <p class="texto-sobre" id="textoSobre">
-                Toca para abrir
-            </p>
+    transform: translateX(-50%);
+    transition:
+        transform 1s ease,
+        height 0.8s ease,
+        width 0.8s ease;
 
-        </div>
+    cursor: pointer;
+}
 
-        <!-- FIRMA -->
-        <p class="nota">
-            Con todo mi amor, para ti. 🤍
-        </p>
+.carta-contenido {
+    font-family: Georgia, serif;
+    color: #80645e;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.5;
+}
 
-    </main>
+.carta-contenido p:first-child {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
 
-    <script src="script.js"></script>
+.carta-contenido span {
+    display: block;
+    margin-top: 8px;
+    font-style: italic;
+}
 
-</body>
-</html>
+/* =================================
+   6. SOLAPA
+================================= */
+
+.solapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: #c58f8a;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+
+    z-index: 4;
+
+    transform-origin: top center;
+    transform: rotateX(0deg);
+
+    transition: transform 0.8s ease;
+}
+
+/* =================================
+   7. BOLSILLO DEL SOBRE
+================================= */
+
+.bolsillo {
+    position: absolute;
+    inset: 0;
+
+    background: #dbaea6;
+
+    clip-path: polygon(
+        0 35%,
+        50% 75%,
+        100% 35%,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: 5;
+}
+
+/* =================================
+   8. SELLO
+================================= */
+
+.sello {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+
+    background: #a96e75;
+    color: #fff4e8;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 23px;
+    z-index: 6;
+
+    box-shadow: 1px 2px 5px #75504b55;
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* =================================
+   9. ANIMACIÓN DE APERTURA
+================================= */
+
+.sobre-contenedor.abierto .sello {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+.sobre-contenedor.abierto .solapa {
+    transform: rotateX(180deg);
+}
+
+.sobre-contenedor.abierto .carta-saliendo {
+    transform: translate(-50%, -110px) rotate(-3deg);
+}
+
+/* =================================
+   10. TEXTO INFERIOR
+================================= */
+
+.texto-sobre {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #98766d;
+    font-style: italic;
+}
+
+.nota {
+    margin-top: 35px;
+    font-size: 14px;
+    font-style: italic;
+    color: #98766d;
+}
+
+/* =================================
+   11. DECORACIONES
+================================= */
+
+.decoracion {
+    position: absolute;
+    color: #b98583;
+    font-size: 35px;
+}
+
+.decoracion-1 {
+    top: 35px;
+    left: 35px;
+    transform: rotate(-15deg);
+}
+
+.decoracion-2 {
+    top: 65px;
+    right: 45px;
+    font-size: 42px;
+    transform: rotate(15deg);
+}
+
+.decoracion-3 {
+    bottom: 45px;
+    left: 55px;
+}
+
+/* =================================
+   12. ADAPTACIÓN A MÓVILES
+================================= */
+
+@media (max-width: 600px) {
+
+    .portada {
+        min-height: 650px;
+        padding: 55px 20px;
+    }
+
+    h1 {
+        font-size: 39px;
+    }
+
+    .dedicatoria {
+        font-size: 15px;
+    }
+
+}
