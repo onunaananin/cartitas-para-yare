@@ -60,16 +60,20 @@ h1 span {
     max-width: 340px;
 }
 
-/* SOBRE */
+/* ESCENA DEL SOBRE */
 
 .sobre-contenedor {
     margin-top: 45px;
     cursor: pointer;
-    transition: transform 0.3s ease;
 }
 
-.sobre-contenedor:hover {
-    transform: translateY(-7px) rotate(-2deg);
+.escena-sobre {
+    width: 260px;
+    height: 235px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    perspective: 1000px;
 }
 
 .sobre {
@@ -77,26 +81,77 @@ h1 span {
     width: 220px;
     height: 145px;
     background: #d6a6a0;
-    border: 1px solid #b47e79;
-    box-shadow: 3px 6px 12px #8b796344;
-    overflow: hidden;
+    box-shadow: 3px 8px 16px #8b796344;
+    transform-style: preserve-3d;
 }
+
+/* PARTE TRASERA */
+
+.parte-trasera {
+    position: absolute;
+    inset: 0;
+    background: #c99590;
+    z-index: 1;
+}
+
+/* CARTA INTERIOR */
+
+.carta-interior {
+    position: absolute;
+    left: 10px;
+    bottom: 5px;
+    width: 200px;
+    height: 180px;
+    padding: 22px 15px;
+    background: #fffaf0;
+    border: 1px solid #dfd0bd;
+    color: #80645d;
+    font-size: 13px;
+    line-height: 1.6;
+    z-index: 2;
+    transform: translateY(45px);
+    transition: transform 1.3s ease;
+}
+
+.carta-interior p {
+    margin-top: 12px;
+    font-style: italic;
+}
+
+.firma {
+    display: block;
+    margin-top: 18px;
+    text-align: right;
+}
+
+/* BOLSILLO DEL SOBRE */
+
+.bolsillo {
+    position: absolute;
+    inset: 0;
+    background: #dbaea6;
+    clip-path: polygon(
+        0 35%, 50% 75%, 100% 35%,
+        100% 100%, 0 100%
+    );
+    z-index: 3;
+}
+
+/* SOLAPA */
 
 .solapa {
     position: absolute;
     inset: 0;
     background: #c58f8a;
     clip-path: polygon(0 0, 100% 0, 50% 65%);
-    z-index: 1;
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 0.9s ease;
+    backface-visibility: visible;
+    z-index: 5;
 }
 
-.bolsillo {
-    position: absolute;
-    inset: 0;
-    background: #dbaea6;
-    clip-path: polygon(0 35%, 50% 75%, 100% 35%, 100% 100%, 0 100%);
-    z-index: 2;
-}
+/* SELLO */
 
 .sello {
     position: absolute;
@@ -112,16 +167,37 @@ h1 span {
     align-items: center;
     justify-content: center;
     font-size: 23px;
-    z-index: 3;
-    box-shadow: 1px 2px 5px #75504b55;
+    z-index: 6;
+    transition: opacity 0.4s ease;
 }
 
 .texto-sobre {
-    margin-top: 15px;
+    margin-top: 12px;
     font-size: 14px;
     color: #98766d;
     font-style: italic;
 }
+
+/* ANIMACIÓN DE APERTURA */
+
+.sobre-contenedor.abierto .solapa {
+    transform: rotateX(180deg);
+}
+
+.sobre-contenedor.abierto .sello {
+    opacity: 0;
+}
+
+.sobre-contenedor.abierto .carta-interior {
+    transform: translateY(-105px);
+    z-index: 4;
+}
+
+.sobre-contenedor.abierto .texto-sobre {
+    color: #a96e75;
+}
+
+/* DECORACIONES */
 
 .nota {
     margin-top: 35px;
@@ -139,14 +215,12 @@ h1 span {
 .decoracion-1 {
     top: 35px;
     left: 35px;
-    transform: rotate(-15deg);
 }
 
 .decoracion-2 {
     top: 65px;
     right: 45px;
     font-size: 42px;
-    transform: rotate(15deg);
 }
 
 .decoracion-3 {
@@ -168,36 +242,5 @@ h1 span {
         font-size: 15px;
     }
 }
-
-/* ANIMACIÓN DEL SOBRE */
-
-.sobre {
-    overflow: visible;
-    perspective: 800px;
-}
-
-.solapa {
-    transform-origin: top center;
-    transition: transform 0.8s ease;
-    backface-visibility: hidden;
-}
-
-.sobre-contenedor.abierto .solapa {
-    transform: rotateX(180deg);
-}
-
-.sello {
-    transition: opacity 0.4s ease, transform 0.5s ease;
-}
-
-.sobre-contenedor.abierto .sello {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.5);
-}
-
-.sobre-contenedor.abierto .texto-sobre {
-    color: #a96e75;
-}
-
 
 
