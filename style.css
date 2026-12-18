@@ -146,7 +146,6 @@ h1 span {
     background: #fff8ed;
     border: 1px solid #e3d4c3;
     box-shadow: 2px 3px 8px #8b796344;
-
     transform: translate(-50%, 0);
     opacity: 0;
     visibility: hidden;
@@ -171,28 +170,30 @@ h1 span {
     text-align: center;
     font-size: 12px;
     line-height: 1.7;
-    scrollbar-width: thin;
-    scrollbar-color: #d6aaa2 transparent;
 }
 
-.carta-contenido p {
-    margin-bottom: 15px;
-}
+/* SALUDO */
 
 .carta-contenido .saludo {
     font-size: 19px;
     font-weight: bold;
-    margin-bottom: 18px;
+    margin: 0;
+    padding-top: 5px;
 }
 
-.carta-contenido .despedida {
-    font-style: italic;
-    margin-top: 20px;
+/* INTRODUCCIÓN OCULTA */
+
+.contenido-completo {
+    display: none;
 }
 
-.carta-contenido span {
+.contenido-completo p {
+    margin-bottom: 15px;
+}
+
+.contenido-completo span {
     display: block;
-    margin-top: 12px;
+    margin-top: 18px;
     font-style: italic;
 }
 
@@ -227,24 +228,14 @@ h1 span {
     z-index: 8;
 }
 
-/* BOTÓN */
+/* MOSTRAR INTRODUCCIÓN */
 
-#comenzarCartas {
-    margin: 22px auto 10px;
-    padding: 12px 18px;
-    border: none;
-    border-radius: 25px;
-    background: #b98583;
-    color: white;
-    font-family: Georgia, serif;
-    font-size: 12px;
-    cursor: pointer;
-    transition: background 0.3s, transform 0.3s;
+.carta-saliendo.desplegada .contenido-completo {
+    display: block;
 }
 
-#comenzarCartas:hover {
-    background: #a96e75;
-    transform: scale(1.04);
+.carta-saliendo.desplegada .saludo {
+    margin-bottom: 18px;
 }
 
 /* TEXTOS */
@@ -311,10 +302,5 @@ h1 span {
 
     .carta-saliendo.desplegada {
         width: min(280px, 85vw);
-        height: 350px;
-    }
-
-    .carta-contenido {
-        font-size: 11px;
     }
 }
