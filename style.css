@@ -254,10 +254,9 @@ h1 span {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
-
+    z-index: 7;
     transform: translate(-50%, -110px) rotate(-3deg);
 }
-
 /* =================================
    10. CARTA DESPLEGADA
 ================================= */
