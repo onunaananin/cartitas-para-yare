@@ -2,10 +2,11 @@
 const sobreContenedor = document.getElementById("abrirSobre");
 const carta = document.getElementById("carta");
 const textoSobre = document.getElementById("textoSobre");
-const botonComenzar = document.getElementById("comenzarCartas");
 
 let sobreAbierto = false;
 let cartaAbierta = false;
+
+// PRIMER TOQUE: ABRIR SOBRE
 
 sobreContenedor.addEventListener("click", function () {
 
@@ -19,6 +20,8 @@ sobreContenedor.addEventListener("click", function () {
 
 });
 
+// SEGUNDO TOQUE: DESPLEGAR CARTA
+
 carta.addEventListener("click", function (evento) {
 
     evento.stopPropagation();
@@ -30,14 +33,5 @@ carta.addEventListener("click", function (evento) {
     carta.classList.add("desplegada");
 
     textoSobre.textContent = "Una carta escrita para ti 🤍";
-
-});
-
-botonComenzar.addEventListener("click", function (evento) {
-
-    evento.stopPropagation();
-
-    textoSobre.textContent =
-        "Nuestro pequeño universo apenas comienza 🤍";
 
 });
