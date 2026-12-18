@@ -15,46 +15,35 @@ let sobreAbierto = false;
 let cartaAbierta = false;
 
 // =================================
-// 3. ABRIR EL SOBRE
+// 3. PRIMER TOQUE: ABRIR SOBRE
 // =================================
 
 sobreContenedor.addEventListener("click", function () {
 
-    // Primera interacción
-    if (!sobreAbierto) {
+    if (sobreAbierto) return;
 
-        sobreAbierto = true;
+    sobreAbierto = true;
 
-        sobreContenedor.classList.add("abierto");
+    sobreContenedor.classList.add("abierto");
 
-        textoSobre.textContent =
-            "Toca la carta, mi niña 🤍";
-
-        return;
-    }
+    textoSobre.textContent = "Toca la carta, mi niña 🤍";
 
 });
 
 // =================================
-// 4. DESPLEGAR LA CARTA
+// 4. SEGUNDO TOQUE: ABRIR CARTA
 // =================================
 
 carta.addEventListener("click", function (evento) {
 
-    // Evitar que el clic se propague al sobre
     evento.stopPropagation();
 
-    // La carta solo puede abrirse
-    // después de que salga del sobre
-    if (!sobreAbierto || cartaAbierta) {
-        return;
-    }
+    if (!sobreAbierto || cartaAbierta) return;
 
     cartaAbierta = true;
 
     carta.classList.add("desplegada");
 
-    textoSobre.textContent =
-        "Una carta escrita para ti 🤍";
+    textoSobre.textContent = "Una carta escrita para ti 🤍";
 
 });
