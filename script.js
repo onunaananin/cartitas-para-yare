@@ -1,13 +1,9 @@
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
-    // ==========================================
-    // ELEMENTOS PRINCIPALES
-    // ==========================================
-
+    // ELEMENTOS
     const portada = document.getElementById("portada");
     const universo = document.getElementById("universoCartas");
-
     const contenedorSobre = document.getElementById("abrirSobre");
     const cartaIntro = document.getElementById("carta");
     const textoSobre = document.getElementById("textoSobre");
@@ -15,40 +11,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const lectorCartas = document.getElementById("lectorCartas");
     const botonVolver = document.getElementById("volverCartas");
-
     const sobresGrid = document.getElementById("sobresGrid");
-    const reproductor = document.getElementById("reproductor");
 
+    const reproductor = document.getElementById("reproductor");
     const progresoTexto = document.getElementById("progresoTexto");
     const barraProgreso = document.getElementById("barraProgreso");
     const contadorTexto = document.getElementById("contadorTexto");
 
-    // ==========================================
-    // CONFIGURACIÓN
-    // ==========================================
-
     const totalCartas = 12;
-    const cartasTerminadas = 9;
+    const cartasDisponibles = 9;
 
-    const titulosCartas = [
-        "El comienzo de nosotros 🤍",
-        "Lo que me haces sentir",
-        "Hasta dónde te quiero",
-        "Amor completo",
-        "Contigo me siento más",
-        "Mis motivos para amarte",
-        "Nuestro principio, medio y final",
-        "Un universo llamado tú",
-        "Todo lo que sueño vivir a tu lado",
-        "Un pedacito de mi corazón",
-        "Lo que todavía quiero contarte",
-        "Siempre habrá algo más que decirte"
+    // TÍTULOS DE LAS CARTAS
+    const titulos = [
+        "Lo que más me gusta de ti 💗",
+        "Cómo supe que eras la indicada 🤍",
+        "¿Cuánto te amo? 💗",
+        "Qué nos hace ser nosotros 🤍",
+        "Contigo me siento más 💗",
+        "En cualquier universo, tú. 🤍",
+        "Aquel 24 de enero 🤍",
+        "Perdón, mi niña. 🤍",
+        "Todo lo que sueño vivir a tu lado. 💗",
+        "Un pedacito de mi corazón 🤍",
+        "Lo que todavía quiero contarte 🤍",
+        "Siempre habrá algo más que decirte 💗"
     ];
 
-    // ==========================================
     // CANCIONES
-    // ==========================================
-
     const canciones = {
         1: "https://onunaananin.github.io/cartitas-para-yare/Los%20Aut%C3%A9nticos%20Decadentes%20-%20Loco%20(Tu%20Forma%20De%20Ser).mp3",
 
@@ -69,77 +58,63 @@ document.addEventListener("DOMContentLoaded", function () {
         9: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Carla%20Morrison%20-%20Compartir.mp3"
     };
 
-    // ==========================================
-    // SOBRE DE LA PORTADA
-    // ==========================================
+    // =====================================
+    // SOBRE INTRODUCTORIO
+    // =====================================
 
-    if (contenedorSobre && cartaIntro) {
+    let sobreAbierto = false;
+    let cartaDesplegada = false;
 
-        contenedorSobre.addEventListener("click", function (evento) {
+    contenedorSobre.addEventListener("click", (evento) => {
 
-            // Evita que el botón de continuar active el sobre.
-            if (evento.target.closest("#irPrimeraCarta")) {
-                return;
-            }
+        // No hacer nada si se pulsa el botón de continuar.
+        if (evento.target.closest("#irPrimeraCarta")) {
+            return;
+        }
 
-            // Primer clic: abrir la solapa.
-            if (!contenedorSobre.classList.contains("abierto")) {
+        // Primer clic: abrir el sobre.
+        if (!sobreAbierto) {
 
-                contenedorSobre.classList.add("abierto");
+            sobreAbierto = true;
+            contenedorSobre.classList.add("abierto");
 
-                if (textoSobre) {
-                    textoSobre.textContent = "Toca la carta para abrirla 🤍";
-                }
+            textoSobre.textContent = "Toca la carta para abrirla 🤍";
 
-                return;
-            }
+            return;
+        }
 
-            // Segundo clic: desplegar la carta.
-            if (!cartaIntro.classList.contains("desplegada")) {
+        // Segundo clic: desplegar la carta.
+        if (!cartaDesplegada) {
 
-                cartaIntro.classList.add("desplegada");
+            cartaDesplegada = true;
+            cartaIntro.classList.add("desplegada");
 
-                if (textoSobre) {
-                    textoSobre.textContent = "Una pequeña historia para ti...";
-                }
+            textoSobre.textContent = "Una pequeña historia para ti...";
 
-            }
+        }
 
-        });
+    });
 
-    }
+    // =====================================
+    // ENTRAR AL UNIVERSO
+    // =====================================
 
-    // ==========================================
-    // ENTRAR AL UNIVERSO DE CARTAS
-    // ==========================================
+    botonPrimeraCarta.addEventListener("click", (evento) => {
 
-    if (botonPrimeraCarta) {
+        evento.stopPropagation();
 
-        botonPrimeraCarta.addEventListener("click", function (evento) {
+        portada.hidden = true;
+        universo.hidden = false;
 
-            evento.stopPropagation();
+        actualizarUniverso();
 
-            if (portada) {
-                portada.hidden = true;
-            }
+    });
 
-            if (universo) {
-                universo.hidden = false;
-            }
-
-            actualizarUniverso();
-
-        });
-
-    }
-
-    // ==========================================
-    // DETENER MÚSICA
-    // ==========================================
+    // =====================================
+    // MÚSICA
+    // =====================================
 
     function detenerCancion() {
-
-        if (!reproductor) return;
 
         reproductor.pause();
         reproductor.currentTime = 0;
@@ -148,72 +123,61 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    // ==========================================
-    // REPRODUCIR MÚSICA
-    // ==========================================
-
     function reproducirCancion(numero) {
 
         detenerCancion();
 
-        if (!reproductor || !canciones[numero]) {
-            return;
-        }
+        if (!canciones[numero]) return;
 
         reproductor.src = canciones[numero];
         reproductor.load();
 
-        reproductor.play().catch(function (error) {
-            console.log("No se pudo reproducir la canción:", error);
+        reproductor.play().catch((error) => {
+            console.warn("No se pudo reproducir la canción:", error);
         });
 
     }
 
-    // ==========================================
-    // CREAR LOS 12 SOBRES
-    // ==========================================
+    // =====================================
+    // CREAR SOBRES
+    // =====================================
 
     function crearSobres() {
 
-        if (!sobresGrid) return;
-
         sobresGrid.innerHTML = "";
 
-        for (let i = 1; i <= totalCartas; i++) {
+        for (let numero = 1; numero <= totalCartas; numero++) {
 
             const sobre = document.createElement("button");
 
             sobre.type = "button";
-            sobre.className = "sobre-mini";
+            sobre.classList.add("sobre-mini");
 
-            if (i <= cartasTerminadas) {
-                sobre.classList.add("disponible");
-            } else {
-                sobre.classList.add("bloqueado");
-            }
+            const disponible = numero <= cartasDisponibles;
+
+            sobre.classList.add(
+                disponible ? "disponible" : "bloqueado"
+            );
 
             const icono = document.createElement("span");
             icono.className = "icono-sobre";
-            icono.textContent = i <= cartasTerminadas ? "♡" : "✉";
+            icono.textContent = disponible ? "♡" : "✉";
 
             const nombre = document.createElement("span");
             nombre.className = "nombre-sobre";
-            nombre.textContent = "Carta " + String(i).padStart(2, "0");
+            nombre.textContent = `Carta ${String(numero).padStart(2, "0")}`;
 
             const estado = document.createElement("span");
             estado.className = "estado-sobre";
+            estado.textContent = disponible ? "Abrir carta" : "Próximamente";
 
-            estado.textContent = i <= cartasTerminadas
-                ? "Abrir carta"
-                : "Próximamente";
+            sobre.append(icono, nombre, estado);
 
-            sobre.appendChild(icono);
-            sobre.appendChild(nombre);
-            sobre.appendChild(estado);
+            sobre.disabled = !disponible;
 
-            sobre.addEventListener("click", function () {
-                abrirCarta(i);
-            });
+            if (disponible) {
+                sobre.addEventListener("click", () => abrirCarta(numero));
+            }
 
             sobresGrid.appendChild(sobre);
 
@@ -221,111 +185,110 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    // ==========================================
-    // ACTUALIZAR PROGRESO
-    // ==========================================
+    // =====================================
+    // ACTUALIZAR UNIVERSO
+    // =====================================
 
     function actualizarUniverso() {
 
-        if (progresoTexto) {
-            progresoTexto.textContent =
-                cartasTerminadas + " de " + totalCartas + " cartas preparadas 🤍";
-        }
+        progresoTexto.textContent =
+            `${cartasDisponibles} de ${totalCartas} cartas preparadas`;
 
-        if (barraProgreso) {
-            barraProgreso.style.width =
-                (cartasTerminadas / totalCartas * 100) + "%";
-        }
+        barraProgreso.style.width =
+            `${(cartasDisponibles / totalCartas) * 100}%`;
 
-        if (contadorTexto) {
-            contadorTexto.textContent =
-                "Nueve pedacitos de nuestra historia, con otros tres por escribir.";
-        }
+        contadorTexto.textContent =
+            "Nueve pedacitos de nuestra historia, con otros tres por escribir. 🤍";
 
         crearSobres();
 
     }
 
-    // ==========================================
-    // ABRIR UNA CARTA
-    // ==========================================
+    // =====================================
+    // ABRIR CARTAS
+    // =====================================
 
     function abrirCarta(numero) {
 
         detenerCancion();
 
         // Ocultar todas las cartas.
-        document.querySelectorAll(".contenido-carta").forEach(function (carta) {
+        document.querySelectorAll(".contenido-carta").forEach((carta) => {
             carta.hidden = true;
         });
 
-        const pendiente = document.getElementById("contenidoCartaPendiente");
-
-        if (pendiente) {
-            pendiente.hidden = true;
-        }
-
         // Mostrar la carta seleccionada.
         const cartaSeleccionada =
-            document.getElementById("contenidoCarta" + numero);
+            document.getElementById(`contenidoCarta${numero}`);
 
-        if (numero <= cartasTerminadas && cartaSeleccionada) {
+        if (numero <= cartasDisponibles && cartaSeleccionada) {
 
             cartaSeleccionada.hidden = false;
             reproducirCancion(numero);
 
-        } else if (pendiente) {
+        } else {
+
+            // Las cartas 10, 11 y 12 comparten el apartado pendiente.
+            const pendiente =
+                document.getElementById("contenidoCartaPendiente");
+
+            const numeroPendiente =
+                document.getElementById("numeroCartaPendiente");
+
+            const tituloPendiente =
+                document.getElementById("tituloCartaPendiente");
 
             pendiente.hidden = false;
 
+            numeroPendiente.textContent =
+                `CARTA ${String(numero).padStart(2, "0")} · PRÓXIMAMENTE`;
+
+            tituloPendiente.textContent = titulos[numero - 1];
+
         }
 
-        // Cambiar de pantalla.
-        if (universo) {
-            universo.hidden = true;
-        }
+        document.getElementById("listaCartas").hidden = true;
+        lectorCartas.hidden = false;
 
-        if (lectorCartas) {
-            lectorCartas.hidden = false;
-        }
-
-    }
-
-    // ==========================================
-    // VOLVER A LOS SOBRES
-    // ==========================================
-
-    if (botonVolver) {
-
-        botonVolver.addEventListener("click", function () {
-
-            detenerCancion();
-
-            document.querySelectorAll(".contenido-carta").forEach(function (carta) {
-                carta.hidden = true;
-            });
-
-            const pendiente = document.getElementById("contenidoCartaPendiente");
-
-            if (pendiente) {
-                pendiente.hidden = true;
-            }
-
-            if (lectorCartas) {
-                lectorCartas.hidden = true;
-            }
-
-            if (universo) {
-                universo.hidden = false;
-            }
-
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
         });
 
     }
 
-    // ==========================================
+    // =====================================
+    // VOLVER A LOS SOBRES
+    // =====================================
+
+    botonVolver.addEventListener("click", () => {
+
+        detenerCancion();
+
+        document.querySelectorAll(".contenido-carta").forEach((carta) => {
+            carta.hidden = true;
+        });
+
+        lectorCartas.hidden = true;
+        document.getElementById("listaCartas").hidden = false;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+    // =====================================
     // INICIO
-    // ==========================================
+    // =====================================
+
+    universo.hidden = true;
+    lectorCartas.hidden = true;
+
+    document.querySelectorAll(".contenido-carta").forEach((carta) => {
+        carta.hidden = true;
+    });
 
     detenerCancion();
 
