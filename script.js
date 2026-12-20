@@ -3,31 +3,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const boton = document.getElementById("irPrimeraCarta");
     const portada = document.getElementById("portada");
-    const universoCartas = document.getElementById("universoCartas");
-    const cancion = document.getElementById("cancionPrimera");
+    const universo = document.getElementById("universoCartas");
+    const audio = document.getElementById("cancionPrimera");
 
-    if (!boton || !portada || !universoCartas || !cancion) {
-        console.error("Falta algún elemento de la página.");
-        return;
-    }
-
-    boton.addEventListener("click", function (evento) {
-
-        evento.preventDefault();
-        evento.stopPropagation();
+    boton.addEventListener("click", function () {
 
         portada.style.display = "none";
-        universoCartas.hidden = false;
-        universoCartas.style.display = "block";
+        universo.hidden = false;
+        universo.style.display = "block";
 
-        cancion.currentTime = 0;
+        audio.src = "https://onunaananin.github.io/cartitas-para-yare/Los%20Aut%C3%A9nticos%20Decadentes%20-%20Loco%20(Tu%20Forma%20De%20Ser).mp3";
 
-        cancion.play().then(function () {
-            console.log("¡La canción está sonando!");
-        }).catch(function (error) {
-            console.error("Error al reproducir:", error);
-            alert("No se pudo reproducir la canción. Revisa el archivo MP3.");
-        });
+        audio.load();
+
+        const reproduccion = audio.play();
+
+        if (reproduccion !== undefined) {
+            reproduccion.catch(function (error) {
+                console.error("Error de reproducción:", error);
+            });
+        }
 
     });
 
