@@ -15,7 +15,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const sobresGrid = document.getElementById("sobresGrid");
 
     const volverCartas = document.getElementById("volverCartas");
-
     const reproductor = document.getElementById("reproductor");
 
     const progresoTexto = document.getElementById("progresoTexto");
@@ -111,7 +110,6 @@ document.addEventListener("DOMContentLoaded", function () {
             boton.className = "sobre-mini disponible";
             boton.disabled = false;
 
-            // Forzar apariencia de sobre disponible
             boton.style.opacity = "1";
             boton.style.cursor = "pointer";
             boton.style.filter = "none";
@@ -143,7 +141,6 @@ document.addEventListener("DOMContentLoaded", function () {
     function actualizarUniverso() {
 
         progresoTexto.textContent = "12 de 12 cartas disponibles";
-
         barraProgreso.style.width = "100%";
 
         crearSobres();
@@ -174,11 +171,9 @@ document.addEventListener("DOMContentLoaded", function () {
         let carta;
 
         if (numero === 1) {
-
             carta = document.getElementById("contenidoCarta1");
 
         } else if (numero === 2) {
-
             carta = document.getElementById("contenidoCarta2");
 
         } else {
@@ -200,12 +195,19 @@ document.addEventListener("DOMContentLoaded", function () {
         if (canciones[numero]) {
 
             reproductor.src = canciones[numero];
-
+            reproductor.volume = 1;
+            reproductor.muted = false;
             reproductor.load();
 
-            reproductor.play().catch(function (error) {
-                console.error("Error de reproducción:", error);
-            });
+            const reproduccion = reproductor.play();
+
+            if (reproduccion !== undefined) {
+
+                reproduccion.catch(function (error) {
+                    console.error("No se pudo reproducir la canción:", error);
+                });
+
+            }
 
         }
 
