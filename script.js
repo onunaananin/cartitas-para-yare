@@ -26,12 +26,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================
 
     const unDia = 24 * 60 * 60 * 1000;
-
     const fechasDesbloqueo = [];
 
     // Cartas 1 a 11: del 20 al 30 de diciembre,
     // todos los días a las 6:00 p. m.
-    // En diciembre, Ciudad de México utiliza UTC-6.
 
     for (let numero = 0; numero < 11; numero++) {
 
@@ -57,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =====================================
-    // TÍTULOS DE LAS CARTAS
+    // TÍTULOS
     // =====================================
 
     const titulos = [
@@ -82,27 +80,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const canciones = {
 
         1: "https://onunaananin.github.io/cartitas-para-yare/Los%20Aut%C3%A9nticos%20Decadentes%20-%20Loco%20(Tu%20Forma%20De%20Ser).mp3",
-
         2: "https://onunaananin.github.io/cartitas-para-yare/Mon-Laferte-Flaco.mp3.mp3",
-
         3: "https://onunaananin.github.io/cartitas-para-yare/La%20Rondalla%20De%20Saltillo%20-%20%C2%BFHasta%20D%C3%B3nde%20Te%20Quiero_.mp3",
-
         4: "https://onunaananin.github.io/cartitas-para-yare/Mon%20Laferte%20-%20Amor%20Completo.mp3",
-
         5: "https://onunaananin.github.io/cartitas-para-yare/Latin%20Mafia%20-%20vivo%20si%20me%20exiges.mp3",
-
         6: "https://onunaananin.github.io/cartitas-para-yare/Luis%20Miguel%20-%20Motivos.mp3",
-
         7: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Leah%20Nobel%20-%20Beginning%20Middle%20End%20(From%20The%20Netflix%20Film%20_To%20All%20The%20Boys_%20Always%20and%20Forever_).mp3",
-
         8: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Strawberry%20Guy%20-%20Mrs%20Magic%20(Strings%20Version).mp3",
-
         9: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Carla%20Morrison%20-%20Compartir.mp3",
-
         10: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Drake%20-%20Yebba%E2%80%99s%20Heartbreak.mp3",
-
         11: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Marca%20MP%20-%20Recuerda.mp3",
-
         12: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/La%20Misma%20Gente%20-%20T%C3%BA%20y%20Yo%20(Original).mp3"
 
     };
@@ -152,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
         portada.hidden = true;
         universo.hidden = false;
 
-        actualizarUniverso();
+        actualizarUniverso(true);
 
     });
 
@@ -185,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =====================================
-    // FORMATO DE FECHAS
+    // FORMATO DE FECHA
     // =====================================
 
     function formatoFecha(fecha) {
@@ -202,7 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =====================================
-    // CONTADOR PARA LA SIGUIENTE CARTA
+    // CONTADOR
     // =====================================
 
     function actualizarContador() {
@@ -219,10 +206,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const siguienteFecha = fechasDesbloqueo[desbloqueadas];
-
         const diferencia = siguienteFecha - Date.now();
 
-        const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+        const dias = Math.floor(
+            diferencia / (1000 * 60 * 60 * 24)
+        );
 
         const horas = Math.floor(
             (diferencia % (1000 * 60 * 60 * 24)) /
@@ -238,15 +226,8 @@ document.addEventListener("DOMContentLoaded", () => {
             (diferencia % (1000 * 60)) / 1000
         );
 
-        const tiempoRestante = [
-            `${dias} días`,
-            `${horas} horas`,
-            `${minutos} minutos`,
-            `${segundos} segundos`
-        ].join(", ");
-
         contadorTexto.textContent =
-            `La siguiente carta se desbloquea el ${formatoFecha(siguienteFecha)}. Falta: ${tiempoRestante}. 🤍`;
+            `La siguiente carta se desbloquea el ${formatoFecha(siguienteFecha)}. Falta: ${dias} días, ${horas} horas, ${minutos} minutos y ${segundos} segundos. 🤍`;
 
     }
 
@@ -279,11 +260,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const nombre = document.createElement("span");
             nombre.className = "nombre-sobre";
-            nombre.textContent = `Carta ${String(numero).padStart(2, "0")}`;
+            nombre.textContent =
+                `Carta ${String(numero).padStart(2, "0")}`;
 
             const estado = document.createElement("span");
             estado.className = "estado-sobre";
-
             estado.textContent = disponible
                 ? "Abrir carta"
                 : "Próximamente";
@@ -310,7 +291,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // ACTUALIZAR UNIVERSO
     // =====================================
 
-    function actualizarUniverso() {
+    let ultimaCantidadDesbloqueada = -1;
+
+    function actualizarUniverso(forzarSobres = false) {
 
         const cartasDisponibles = obtenerCartasDesbloqueadas();
 
@@ -320,7 +303,19 @@ document.addEventListener("DOMContentLoaded", () => {
         barraProgreso.style.width =
             `${(cartasDisponibles / totalCartas) * 100}%`;
 
-        crearSobres();
+        // Solo reconstruir sobres si cambió la cantidad
+        // de cartas desbloqueadas o si se solicita forzar.
+
+        if (
+            forzarSobres ||
+            cartasDisponibles !== ultimaCantidadDesbloqueada
+        ) {
+
+            crearSobres();
+            ultimaCantidadDesbloqueada = cartasDisponibles;
+
+        }
+
         actualizarContador();
 
     }
@@ -333,9 +328,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const cartasDisponibles = obtenerCartasDesbloqueadas();
 
-        // Evitar abrir una carta antes de su fecha.
         if (numero > cartasDisponibles) {
-            actualizarUniverso();
+            actualizarUniverso(true);
             return;
         }
 
@@ -348,16 +342,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const cartaSeleccionada =
             document.getElementById(`contenidoCarta${numero}`);
 
-        if (cartaSeleccionada) {
+        if (!cartaSeleccionada) return;
 
-            cartaSeleccionada.hidden = false;
-            reproducirCancion(numero);
+        cartaSeleccionada.hidden = false;
 
-        } else {
-
-            return;
-
-        }
+        reproducirCancion(numero);
 
         document.getElementById("listaCartas").hidden = true;
         lectorCartas.hidden = false;
@@ -406,12 +395,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     detenerCancion();
 
-    // Actualizar el contador cada segundo.
+    // Revisar el contador cada segundo.
+    // Los sobres solo se reconstruyen cuando cambia
+    // el número de cartas desbloqueadas.
+
     setInterval(() => {
 
-        if (!universo.hidden && !lectorCartas.hidden === false) {
-            actualizarUniverso();
-        } else if (!universo.hidden) {
+        if (!universo.hidden) {
             actualizarUniverso();
         }
 
