@@ -46,7 +46,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         4: "https://onunaananin.github.io/cartitas-para-yare/Mon%20Laferte%20-%20Amor%20Completo.mp3",
 
-        5: "https://onunaananin.github.io/cartitas-para-yare/Latin%20Mafia%20-%20vivo%20si%20me%20exiges.mp3"
+        5: "https://onunaananin.github.io/cartitas-para-yare/Latin%20Mafia%20-%20vivo%20si%20me%20exiges.mp3",
+
+        6: "https://onunaananin.github.io/cartitas-para-yare/Luis%20Miguel%20-%20Motivos.mp3"
 
     };
 
@@ -216,6 +218,10 @@ document.addEventListener("DOMContentLoaded", function () {
         } else if (numero === 5) {
 
             carta = document.getElementById("contenidoCarta5");
+
+        } else if (numero === 6) {
+
+            carta = document.getElementById("contenidoCarta6");
 
         } else {
 
