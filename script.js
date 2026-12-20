@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const contadorTexto = document.getElementById("contadorTexto");
 
     const totalCartas = 12;
-    const cartasDisponibles = 10;
+    const cartasDisponibles = 12;
 
     // TÍTULOS DE LAS CARTAS
     const titulos = [
@@ -33,8 +33,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "Perdón, mi niña. 🤍",
         "Todo lo que sueño vivir a tu lado. 💗",
         "Gracias por nuestra historia. 🤍",
-        "Lo que todavía quiero contarte 🤍",
-        "Siempre habrá algo más que decirte 💗"
+        "Si pudiera pedir un deseo… 🤍",
+        "Mi última carta, pero no mi último sentimiento. 🤍"
     ];
 
     // CANCIONES
@@ -57,7 +57,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         9: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Carla%20Morrison%20-%20Compartir.mp3",
 
-        10: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Drake%20-%20Yebba%E2%80%99s%20Heartbreak.mp3"
+        10: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Drake%20-%20Yebba%E2%80%99s%20Heartbreak.mp3",
+
+        11: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Marca%20MP%20-%20Recuerda.mp3",
+
+        12: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/La%20Misma%20Gente%20-%20T%C3%BA%20y%20Yo%20(Original).mp3"
     };
 
     // =====================================
@@ -197,7 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
             `${(cartasDisponibles / totalCartas) * 100}%`;
 
         contadorTexto.textContent =
-            "Diez pedacitos de nuestra historia, con otros dos por escribir. 🤍";
+            "Doce pedacitos de nuestra historia. Una historia que siempre tendrá algo más que contar. 🤍";
 
         crearSobres();
 
@@ -222,24 +226,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             cartaSeleccionada.hidden = false;
             reproducirCancion(numero);
-
-        } else {
-
-            const pendiente =
-                document.getElementById("contenidoCartaPendiente");
-
-            const numeroPendiente =
-                document.getElementById("numeroCartaPendiente");
-
-            const tituloPendiente =
-                document.getElementById("tituloCartaPendiente");
-
-            pendiente.hidden = false;
-
-            numeroPendiente.textContent =
-                `CARTA ${String(numero).padStart(2, "0")} · PRÓXIMAMENTE`;
-
-            tituloPendiente.textContent = titulos[numero - 1];
 
         }
 
