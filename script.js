@@ -53,7 +53,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         6: "https://onunaananin.github.io/cartitas-para-yare/Luis%20Miguel%20-%20Motivos.mp3",
 
-        7: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Leah%20Nobel%20-%20Beginning%20Middle%20End%20(From%20The%20Netflix%20Film%20_To%20All%20The%20Boys_%20Always%20and%20Forever_).mp3"
+        7: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Leah%20Nobel%20-%20Beginning%20Middle%20End%20(From%20The%20Netflix%20Film%20_To%20All%20The%20Boys_%20Always%20and%20Forever_).mp3",
+
+        8: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Strawberry%20Guy%20-%20Mrs%20Magic%20(Strings%20Version).mp3"
 
     };
 
@@ -243,6 +245,10 @@ document.addEventListener("DOMContentLoaded", function () {
         } else if (numero === 7) {
 
             carta = document.getElementById("contenidoCarta7");
+
+        } else if (numero === 8) {
+
+            carta = document.getElementById("contenidoCarta8");
 
         } else {
 
