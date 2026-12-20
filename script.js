@@ -28,13 +28,8 @@ document.addEventListener("DOMContentLoaded", function () {
     let pasoSobre = 0;
     let intervaloContador = null;
 
-    // DETENER LA CANCIÓN
-    function detenerCancion() {
-        reproductor.pause();
-        reproductor.currentTime = 0;
-    }
+    // BOTÓN PARA ABRIR EL SOBRE
 
-    // BOTÓN VISIBLE PARA ABRIR EL SOBRE
     textoSobre.textContent = "Abrir sobre 💌";
 
     Object.assign(textoSobre.style, {
@@ -50,26 +45,40 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // CANCIONES
+
     const canciones = {
         1: "https://onunaananin.github.io/cartitas-para-yare/Los%20Aut%C3%A9nticos%20Decadentes%20-%20Loco%20(Tu%20Forma%20De%20Ser).mp3",
         2: "https://onunaananin.github.io/cartitas-para-yare/Mon-Laferte-Flaco.mp3"
     };
 
-    // ABRIR Y DESPLEGAR EL SOBRE
+    // DETENER COMPLETAMENTE LA CANCIÓN
+
+    function detenerCancion() {
+        reproductor.pause();
+        reproductor.currentTime = 0;
+        reproductor.removeAttribute("src");
+        reproductor.load();
+    }
+
+    // ABRIR SOBRE
+
     textoSobre.addEventListener("click", function () {
+
         if (pasoSobre === 0) {
             contenedorSobre.classList.add("abierto");
             textoSobre.textContent = "Desplegar mi carta 🤍";
             pasoSobre = 1;
+
         } else if (pasoSobre === 1) {
             cartaIntro.classList.add("desplegada");
             textoSobre.textContent = "Bienvenida, mi niña 🤍";
             pasoSobre = 2;
         }
+
     });
 
-    // TAMBIÉN SE PUEDE TOCAR DIRECTAMENTE EL SOBRE O LA CARTA
     contenedorSobre.addEventListener("click", function (evento) {
+
         if (evento.target.closest("#irPrimeraCarta")) return;
         if (evento.target.closest("#textoSobre")) return;
 
@@ -77,15 +86,19 @@ document.addEventListener("DOMContentLoaded", function () {
             contenedorSobre.classList.add("abierto");
             textoSobre.textContent = "Desplegar mi carta 🤍";
             pasoSobre = 1;
+
         } else if (pasoSobre === 1) {
             cartaIntro.classList.add("desplegada");
             textoSobre.textContent = "Bienvenida, mi niña 🤍";
             pasoSobre = 2;
         }
+
     });
 
     // ENTRAR AL UNIVERSO
+
     botonPrimeraCarta.addEventListener("click", function (evento) {
+
         evento.stopPropagation();
 
         detenerCancion();
@@ -97,10 +110,13 @@ document.addEventListener("DOMContentLoaded", function () {
         mostrarUniverso();
 
         window.scrollTo({ top: 0, behavior: "smooth" });
+
     });
 
     // FECHA DE INICIO
+
     function obtenerInicio() {
+
         const guardado = localStorage.getItem(CLAVE_INICIO);
 
         if (!guardado) return null;
@@ -112,8 +128,10 @@ document.addEventListener("DOMContentLoaded", function () {
         return fecha;
     }
 
-    // CARTAS DISPONIBLES
+    // CARTAS DESBLOQUEADAS
+
     function cartasDesbloqueadas() {
+
         const inicio = obtenerInicio();
 
         if (!inicio) return 1;
@@ -124,20 +142,27 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function iniciarContador() {
+
         if (!obtenerInicio()) {
             localStorage.setItem(CLAVE_INICIO, String(Date.now()));
         }
+
     }
 
     // CREAR LOS DOCE SOBRES
+
     function crearSobres() {
+
         sobresGrid.innerHTML = "";
 
         for (let numero = 1; numero <= 12; numero++) {
+
             const disponible = numero <= cartasDesbloqueadas();
 
             const boton = document.createElement("button");
+
             boton.type = "button";
+
             boton.className = disponible
                 ? "sobre-mini disponible"
                 : "sobre-mini bloqueado";
@@ -159,33 +184,44 @@ document.addEventListener("DOMContentLoaded", function () {
             boton.append(icono, nombre, estado);
 
             if (disponible) {
+
                 boton.addEventListener("click", function () {
                     abrirCarta(numero);
                 });
+
             }
 
             sobresGrid.appendChild(boton);
+
         }
+
     }
 
     // ACTUALIZAR CONTADOR
+
     function actualizarUniverso() {
+
         const disponibles = cartasDesbloqueadas();
 
-        progresoTexto.textContent = disponibles + " de 12 cartas disponibles";
-        barraProgreso.style.width = (disponibles / 12 * 100) + "%";
+        progresoTexto.textContent =
+            disponibles + " de 12 cartas disponibles";
+
+        barraProgreso.style.width =
+            (disponibles / 12 * 100) + "%";
 
         crearSobres();
 
         const inicio = obtenerInicio();
 
         if (!inicio) {
-            contadorTexto.textContent = "Tu primera carta espera por ti. 🤍";
+            contadorTexto.textContent =
+                "Tu primera carta espera por ti. 🤍";
             return;
         }
 
         if (disponibles >= 12) {
-            contadorTexto.textContent = "Las doce cartas están disponibles. 🤍";
+            contadorTexto.textContent =
+                "Las doce cartas están disponibles. 🤍";
             return;
         }
 
@@ -201,25 +237,37 @@ document.addEventListener("DOMContentLoaded", function () {
             String(horas).padStart(2, "0") + ":" +
             String(minutos).padStart(2, "0") + ":" +
             String(segundos).padStart(2, "0");
+
     }
 
     // MOSTRAR UNIVERSO
+
     function mostrarUniverso() {
+
         listaCartas.hidden = false;
         lectorCartas.hidden = true;
 
         actualizarUniverso();
 
-        if (intervaloContador) clearInterval(intervaloContador);
+        if (intervaloContador) {
+            clearInterval(intervaloContador);
+        }
 
         intervaloContador = setInterval(actualizarUniverso, 1000);
+
     }
 
     // ABRIR CARTA
+
     function abrirCarta(numero) {
+
         if (numero > cartasDesbloqueadas()) return;
 
-        if (numero === 1) iniciarContador();
+        if (numero === 1) {
+            iniciarContador();
+        }
+
+        detenerCancion();
 
         listaCartas.hidden = true;
         lectorCartas.hidden = false;
@@ -229,10 +277,15 @@ document.addEventListener("DOMContentLoaded", function () {
         let carta;
 
         if (numero === 1) {
+
             carta = document.getElementById("contenidoCarta1");
+
         } else if (numero === 2) {
+
             carta = document.getElementById("contenidoCarta2");
+
         } else {
+
             carta = document.getElementById("contenidoCartaPendiente");
 
             document.getElementById("numeroCartaPendiente").textContent =
@@ -240,38 +293,56 @@ document.addEventListener("DOMContentLoaded", function () {
 
             document.getElementById("tituloCartaPendiente").textContent =
                 "Un pedacito de mi corazón 🤍";
+
         }
 
         carta.hidden = false;
 
         window.scrollTo({ top: 0, behavior: "smooth" });
 
-        detenerCancion();
-
         if (canciones[numero]) {
+
             reproductor.src = canciones[numero];
             reproductor.load();
 
             reproductor.play().catch(function (error) {
                 console.error("Error de reproducción:", error);
             });
-        } else {
-            reproductor.removeAttribute("src");
-            reproductor.load();
+
         }
+
     }
 
+    // OCULTAR CARTAS
+
     function ocultarTodasLasCartas() {
+
         document.querySelectorAll(".contenido-carta").forEach(function (carta) {
             carta.hidden = true;
         });
+
     }
 
-    // VOLVER A LOS SOBRES Y DETENER LA CANCIÓN
-    volverCartas.addEventListener("click", function () {
+    // DETENER AUDIO AL PRESIONAR VOLVER
+
+    document.addEventListener("click", function (evento) {
+
+        const boton = evento.target.closest("#volverCartas");
+
+        if (!boton) return;
+
         detenerCancion();
+
+    }, true);
+
+    // VOLVER A LOS SOBRES
+
+    volverCartas.addEventListener("click", function () {
+
         mostrarUniverso();
+
         window.scrollTo({ top: 0, behavior: "smooth" });
+
     });
 
     actualizarUniverso();
