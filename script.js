@@ -42,9 +42,9 @@ carta.addEventListener("click", function (evento) {
 
 });
 
-// PASAR A LA PRIMERA CARTA Y REPRODUCIR SU CANCIÓN
+// ABRIR PRIMERA CARTA
 
-botonPrimeraCarta.addEventListener("click", function (evento) {
+botonPrimeraCarta.addEventListener("click", async function (evento) {
 
     evento.stopPropagation();
 
@@ -52,8 +52,8 @@ botonPrimeraCarta.addEventListener("click", function (evento) {
 
     primeraCartaAbierta = true;
 
-    portada.style.display = "none";
-    universoCartas.style.display = "block";
+    portada.hidden = true;
+    universoCartas.hidden = false;
 
     window.scrollTo({
         top: 0,
@@ -62,8 +62,10 @@ botonPrimeraCarta.addEventListener("click", function (evento) {
 
     cancionPrimera.currentTime = 0;
 
-    cancionPrimera.play().catch(function (error) {
+    try {
+        await cancionPrimera.play();
+    } catch (error) {
         console.log("No se pudo reproducir la canción:", error);
-    });
+    }
 
 });
