@@ -99,12 +99,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // TEMPORALMENTE TODAS LAS CARTAS ESTÁN DESBLOQUEADAS
-
-    function cartasDesbloqueadas() {
-        return 12;
-    }
-
     function crearSobres() {
 
         sobresGrid.innerHTML = "";
@@ -116,6 +110,11 @@ document.addEventListener("DOMContentLoaded", function () {
             boton.type = "button";
             boton.className = "sobre-mini disponible";
             boton.disabled = false;
+
+            // Forzar apariencia de sobre disponible
+            boton.style.opacity = "1";
+            boton.style.cursor = "pointer";
+            boton.style.filter = "none";
 
             const icono = document.createElement("span");
             icono.className = "icono-sobre";
