@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const contadorTexto = document.getElementById("contadorTexto");
 
     const totalCartas = 12;
-    const cartasDisponibles = 9;
+    const cartasDisponibles = 10;
 
     // TÍTULOS DE LAS CARTAS
     const titulos = [
@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Aquel 24 de enero 🤍",
         "Perdón, mi niña. 🤍",
         "Todo lo que sueño vivir a tu lado. 💗",
-        "Un pedacito de mi corazón 🤍",
+        "Gracias por nuestra historia. 🤍",
         "Lo que todavía quiero contarte 🤍",
         "Siempre habrá algo más que decirte 💗"
     ];
@@ -55,7 +55,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         8: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Strawberry%20Guy%20-%20Mrs%20Magic%20(Strings%20Version).mp3",
 
-        9: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Carla%20Morrison%20-%20Compartir.mp3"
+        9: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Carla%20Morrison%20-%20Compartir.mp3",
+
+        10: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Drake%20-%20Yebba%E2%80%99s%20Heartbreak.mp3"
     };
 
     // =====================================
@@ -67,12 +69,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     contenedorSobre.addEventListener("click", (evento) => {
 
-        // No hacer nada si se pulsa el botón de continuar.
         if (evento.target.closest("#irPrimeraCarta")) {
             return;
         }
 
-        // Primer clic: abrir el sobre.
         if (!sobreAbierto) {
 
             sobreAbierto = true;
@@ -83,7 +83,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // Segundo clic: desplegar la carta.
         if (!cartaDesplegada) {
 
             cartaDesplegada = true;
@@ -198,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
             `${(cartasDisponibles / totalCartas) * 100}%`;
 
         contadorTexto.textContent =
-            "Nueve pedacitos de nuestra historia, con otros tres por escribir. 🤍";
+            "Diez pedacitos de nuestra historia, con otros dos por escribir. 🤍";
 
         crearSobres();
 
@@ -212,12 +211,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         detenerCancion();
 
-        // Ocultar todas las cartas.
         document.querySelectorAll(".contenido-carta").forEach((carta) => {
             carta.hidden = true;
         });
 
-        // Mostrar la carta seleccionada.
         const cartaSeleccionada =
             document.getElementById(`contenidoCarta${numero}`);
 
@@ -228,7 +225,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } else {
 
-            // Las cartas 10, 11 y 12 comparten el apartado pendiente.
             const pendiente =
                 document.getElementById("contenidoCartaPendiente");
 
