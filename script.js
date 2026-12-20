@@ -19,9 +19,47 @@ document.addEventListener("DOMContentLoaded", () => {
     const contadorTexto = document.getElementById("contadorTexto");
 
     const totalCartas = 12;
-    const cartasDisponibles = 12;
 
+    // =====================================
+    // CALENDARIO DE DESBLOQUEO
+    // HORARIO DE CIUDAD DE MÉXICO
+    // =====================================
+
+    const unDia = 24 * 60 * 60 * 1000;
+
+    const fechasDesbloqueo = [];
+
+    // Cartas 1 a 11: del 20 al 30 de diciembre,
+    // todos los días a las 6:00 p. m.
+    // En diciembre, Ciudad de México utiliza UTC-6.
+
+    for (let numero = 0; numero < 11; numero++) {
+
+        fechasDesbloqueo.push(
+            Date.UTC(2026, 11, 21, 0, 0, 0) + (numero * unDia)
+        );
+
+    }
+
+    // Carta 12: 31 de diciembre a las 12:00 a. m.
+    fechasDesbloqueo.push(
+        Date.UTC(2026, 11, 31, 6, 0, 0)
+    );
+
+    function obtenerCartasDesbloqueadas() {
+
+        const ahora = Date.now();
+
+        return fechasDesbloqueo.filter(
+            fecha => ahora >= fecha
+        ).length;
+
+    }
+
+    // =====================================
     // TÍTULOS DE LAS CARTAS
+    // =====================================
+
     const titulos = [
         "Lo que más me gusta de ti 💗",
         "Cómo supe que eras la indicada 🤍",
@@ -37,8 +75,12 @@ document.addEventListener("DOMContentLoaded", () => {
         "Mi última carta, pero no mi último sentimiento. 🤍"
     ];
 
+    // =====================================
     // CANCIONES
+    // =====================================
+
     const canciones = {
+
         1: "https://onunaananin.github.io/cartitas-para-yare/Los%20Aut%C3%A9nticos%20Decadentes%20-%20Loco%20(Tu%20Forma%20De%20Ser).mp3",
 
         2: "https://onunaananin.github.io/cartitas-para-yare/Mon-Laferte-Flaco.mp3.mp3",
@@ -62,6 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
         11: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Marca%20MP%20-%20Recuerda.mp3",
 
         12: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/La%20Misma%20Gente%20-%20T%C3%BA%20y%20Yo%20(Original).mp3"
+
     };
 
     // =====================================
@@ -142,12 +185,80 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =====================================
+    // FORMATO DE FECHAS
+    // =====================================
+
+    function formatoFecha(fecha) {
+
+        return new Intl.DateTimeFormat("es-MX", {
+            timeZone: "America/Mexico_City",
+            day: "numeric",
+            month: "long",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true
+        }).format(new Date(fecha));
+
+    }
+
+    // =====================================
+    // CONTADOR PARA LA SIGUIENTE CARTA
+    // =====================================
+
+    function actualizarContador() {
+
+        const desbloqueadas = obtenerCartasDesbloqueadas();
+
+        if (desbloqueadas >= totalCartas) {
+
+            contadorTexto.textContent =
+                "Doce pedacitos de nuestra historia. Una historia que siempre tendrá algo más que contar. 🤍";
+
+            return;
+
+        }
+
+        const siguienteFecha = fechasDesbloqueo[desbloqueadas];
+
+        const diferencia = siguienteFecha - Date.now();
+
+        const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+
+        const horas = Math.floor(
+            (diferencia % (1000 * 60 * 60 * 24)) /
+            (1000 * 60 * 60)
+        );
+
+        const minutos = Math.floor(
+            (diferencia % (1000 * 60 * 60)) /
+            (1000 * 60)
+        );
+
+        const segundos = Math.floor(
+            (diferencia % (1000 * 60)) / 1000
+        );
+
+        const tiempoRestante = [
+            `${dias} días`,
+            `${horas} horas`,
+            `${minutos} minutos`,
+            `${segundos} segundos`
+        ].join(", ");
+
+        contadorTexto.textContent =
+            `La siguiente carta se desbloquea el ${formatoFecha(siguienteFecha)}. Falta: ${tiempoRestante}. 🤍`;
+
+    }
+
+    // =====================================
     // CREAR SOBRES
     // =====================================
 
     function crearSobres() {
 
         sobresGrid.innerHTML = "";
+
+        const cartasDisponibles = obtenerCartasDesbloqueadas();
 
         for (let numero = 1; numero <= totalCartas; numero++) {
 
@@ -172,14 +283,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const estado = document.createElement("span");
             estado.className = "estado-sobre";
-            estado.textContent = disponible ? "Abrir carta" : "Próximamente";
+
+            estado.textContent = disponible
+                ? "Abrir carta"
+                : "Próximamente";
 
             sobre.append(icono, nombre, estado);
 
             sobre.disabled = !disponible;
 
             if (disponible) {
-                sobre.addEventListener("click", () => abrirCarta(numero));
+
+                sobre.addEventListener("click", () => {
+                    abrirCarta(numero);
+                });
+
             }
 
             sobresGrid.appendChild(sobre);
@@ -194,16 +312,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function actualizarUniverso() {
 
+        const cartasDisponibles = obtenerCartasDesbloqueadas();
+
         progresoTexto.textContent =
-            `${cartasDisponibles} de ${totalCartas} cartas preparadas`;
+            `${cartasDisponibles} de ${totalCartas} cartas desbloqueadas`;
 
         barraProgreso.style.width =
             `${(cartasDisponibles / totalCartas) * 100}%`;
 
-        contadorTexto.textContent =
-            "Doce pedacitos de nuestra historia. Una historia que siempre tendrá algo más que contar. 🤍";
-
         crearSobres();
+        actualizarContador();
 
     }
 
@@ -212,6 +330,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================
 
     function abrirCarta(numero) {
+
+        const cartasDisponibles = obtenerCartasDesbloqueadas();
+
+        // Evitar abrir una carta antes de su fecha.
+        if (numero > cartasDisponibles) {
+            actualizarUniverso();
+            return;
+        }
 
         detenerCancion();
 
@@ -222,10 +348,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const cartaSeleccionada =
             document.getElementById(`contenidoCarta${numero}`);
 
-        if (numero <= cartasDisponibles && cartaSeleccionada) {
+        if (cartaSeleccionada) {
 
             cartaSeleccionada.hidden = false;
             reproducirCancion(numero);
+
+        } else {
+
+            return;
 
         }
 
@@ -254,6 +384,8 @@ document.addEventListener("DOMContentLoaded", () => {
         lectorCartas.hidden = true;
         document.getElementById("listaCartas").hidden = false;
 
+        actualizarUniverso();
+
         window.scrollTo({
             top: 0,
             behavior: "smooth"
@@ -273,5 +405,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     detenerCancion();
+
+    // Actualizar el contador cada segundo.
+    setInterval(() => {
+
+        if (!universo.hidden && !lectorCartas.hidden === false) {
+            actualizarUniverso();
+        } else if (!universo.hidden) {
+            actualizarUniverso();
+        }
+
+    }, 1000);
 
 });
