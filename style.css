@@ -367,12 +367,8 @@ h1 span {
     overflow: hidden;
     min-height: 145px;
     border: 1px solid #cbb3a2;
-    border-radius: 3px;
-    background: linear-gradient(
-        145deg,
-        #f9eee1 0%,
-        #ead7c7 100%
-    );
+    border-radius: 4px;
+    background: linear-gradient(145deg, #fff8ed 0%, #ead5c5 100%);
     color: #a96e75;
 
     display: flex;
@@ -382,65 +378,43 @@ h1 span {
     gap: 7px;
 
     cursor: pointer;
-    transition: 0.35s ease;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
     font-family: Georgia, serif;
 
     box-shadow:
-        0 3px 5px #8b796322,
-        inset 0 0 12px #ffffff66;
+        0 5px 9px #8b796333,
+        inset 0 0 15px #ffffff77;
+}
+
+/* PAPEL DEL SOBRE */
+
+.sobre-mini::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #f5e6d8, #e4cbbb);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    z-index: 0;
+    pointer-events: none;
 }
 
 /* SOLAPA SUPERIOR */
 
-.sobre-mini::before {
+.sobre-mini::after {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 57%;
-    background: linear-gradient(
-        160deg,
-        #e8cfc0,
-        #d9b8a9
-    );
+    height: 65%;
+    background: linear-gradient(160deg, #f0d9c9, #dcb9a9);
     clip-path: polygon(0 0, 100% 0, 50% 88%);
-    border-bottom: 1px solid #c9a899;
+    filter: drop-shadow(0 3px 3px #8b796344);
     z-index: 1;
-    filter: drop-shadow(0 2px 2px #8b796333);
     pointer-events: none;
 }
 
 /* PLIEGUES DEL SOBRE */
-
-.sobre-mini::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        135deg,
-        transparent 49.5%,
-        #cba99a 50%,
-        transparent 50.8%
-    ),
-    linear-gradient(
-        225deg,
-        transparent 49.5%,
-        #cba99a 50%,
-        transparent 50.8%
-    );
-    clip-path: polygon(
-        0 35%,
-        50% 73%,
-        100% 35%,
-        100% 100%,
-        0 100%
-    );
-    z-index: 2;
-    pointer-events: none;
-}
-
-/* SELLO */
 
 .sobre-mini .icono-sobre {
     position: relative;
@@ -451,23 +425,14 @@ h1 span {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-
-    background: radial-gradient(
-        circle at 35% 30%,
-        #d79b9b,
-        #a96e75 75%
-    );
-
+    background: radial-gradient(circle at 35% 30%, #d79b9b, #a96e75 75%);
     color: #fff5ed;
     font-size: 20px;
     line-height: 1;
-
     box-shadow:
         1px 3px 5px #76504b66,
         inset 1px 1px 3px #ffffff55;
 }
-
-/* NOMBRE DE LA CARTA */
 
 .sobre-mini .nombre-sobre {
     position: relative;
@@ -478,8 +443,6 @@ h1 span {
     font-weight: bold;
 }
 
-/* ESTADO */
-
 .sobre-mini .estado-sobre {
     position: relative;
     z-index: 3;
@@ -487,39 +450,39 @@ h1 span {
     color: #98766d;
 }
 
+/* PLIEGUES INFERIORES */
+
+.sobre-mini {
+    background-image:
+        linear-gradient(145deg, transparent 49.5%, #d1ad9d 50%, transparent 50.8%),
+        linear-gradient(215deg, transparent 49.5%, #d1ad9d 50%, transparent 50.8%),
+        linear-gradient(145deg, #fff8ed, #ead5c5);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
 /* EFECTO AL PASAR EL CURSOR */
 
 .sobre-mini:hover:not(:disabled) {
     transform: translateY(-6px) rotate(-1deg);
     box-shadow:
-        0 9px 15px #8b796344,
+        0 10px 17px #8b796355,
         inset 0 0 12px #ffffff66;
-    background: linear-gradient(
-        145deg,
-        #fff4e9,
-        #ecd7cc
-    );
 }
 
 /* SOBRES DISPONIBLES */
 
 .sobre-mini.disponible {
-    background: linear-gradient(
-        145deg,
-        #fff1e8,
-        #ecd3ca
-    );
     border-color: #c58f8a;
 }
 
 /* SOBRES BLOQUEADOS */
 
 .sobre-mini.bloqueado {
-    background: linear-gradient(
-        145deg,
-        #e8dfd6,
-        #dcd0c5
-    );
+    background-image:
+        linear-gradient(145deg, transparent 49.5%, #c7b9ae 50%, transparent 50.8%),
+        linear-gradient(215deg, transparent 49.5%, #c7b9ae 50%, transparent 50.8%),
+        linear-gradient(145deg, #e8dfd6, #dcd0c5);
     border-color: #cfc1b5;
     color: #aa9b91;
     cursor: not-allowed;
@@ -528,19 +491,15 @@ h1 span {
 }
 
 .sobre-mini.bloqueado::before {
-    background: linear-gradient(
-        160deg,
-        #d8c9bd,
-        #cbb9ac
-    );
+    background: linear-gradient(145deg, #e8dfd6, #d3c4b8);
+}
+
+.sobre-mini.bloqueado::after {
+    background: linear-gradient(160deg, #d8c9bd, #cbb9ac);
 }
 
 .sobre-mini.bloqueado .icono-sobre {
-    background: radial-gradient(
-        circle at 35% 30%,
-        #b9aaa0,
-        #918178 75%
-    );
+    background: radial-gradient(circle at 35% 30%, #b9aaa0, #918178 75%);
     color: #f8eee5;
 }
 
@@ -664,7 +623,6 @@ h1 span {
 /* MÓVILES */
 
 @media (max-width: 600px) {
-
     body {
         padding: 15px;
         align-items: flex-start;
