@@ -64,7 +64,7 @@ h1 span {
     max-width: 340px;
 }
 
-/* SOBRE */
+/* SOBRE INTRODUCTORIO */
 
 .sobre-contenedor {
     position: relative;
@@ -351,65 +351,180 @@ h1 span {
     font-style: italic;
 }
 
-/* CUADRÍCULA DE SOBRES */
+/* ==================================
+   NUEVOS SOBRES ROMÁNTICOS
+================================== */
 
 .sobres-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    gap: 24px 20px;
     max-width: 570px;
-    margin: 35px auto;
+    margin: 40px auto;
 }
 
+/* ESTRUCTURA DEL SOBRE */
+
 .sobre-mini {
-    min-height: 125px;
-    border: 1px solid #d8c3b3;
-    border-radius: 9px;
-    background: #f1e3d8;
-    color: #a96e75;
+    position: relative;
+    isolation: isolate;
+    min-height: 135px;
+    padding: 15px 8px;
+    overflow: hidden;
+
+    border: 1px solid #d9c2b4;
+    border-radius: 5px;
+
+    background:
+        linear-gradient(145deg, #fff9ef, #f0e2d5);
+
+    color: #986b6c;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 8px;
+
     cursor: pointer;
-    transition: 0.3s ease;
     font-family: Georgia, serif;
-    box-shadow: 2px 3px 8px #8b796322;
+
+    box-shadow:
+        0 3px 7px #8b796322,
+        inset 0 0 0 3px #ffffff55;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease,
+        border-color 0.35s ease;
 }
 
-.sobre-mini:hover:not(:disabled) {
-    transform: translateY(-5px);
-    background: #f8e9e2;
-    box-shadow: 3px 6px 12px #8b796333;
+/* DETALLE DE PAPEL */
+
+.sobre-mini::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid #d9bdb0;
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: -1;
 }
+
+/* PEQUEÑO CORAZÓN DECORATIVO */
+
+.sobre-mini::after {
+    content: "♡";
+    position: absolute;
+    top: 9px;
+    right: 12px;
+    font-size: 13px;
+    color: #c58f8a;
+    opacity: 0.8;
+}
+
+/* SOBRE DISPONIBLE */
+
+.sobre-mini.disponible {
+    background:
+        linear-gradient(145deg, #fff8ed, #f1ded9);
+
+    border-color: #c99591;
+    color: #a96e75;
+}
+
+/* ICONO */
 
 .sobre-mini .icono-sobre {
-    font-size: 35px;
+    position: relative;
+    font-size: 37px;
     line-height: 1;
+    color: #b77e80;
+    filter: drop-shadow(1px 2px 2px #8b796333);
+    transition:
+        transform 0.35s ease,
+        color 0.35s ease;
 }
+
+/* NOMBRE */
 
 .sobre-mini .nombre-sobre {
     font-size: 13px;
+    letter-spacing: 0.4px;
+    font-weight: normal;
 }
+
+/* ESTADO */
 
 .sobre-mini .estado-sobre {
-    font-size: 11px;
-    color: #98766d;
+    font-size: 10px;
+    color: #a3847b;
+    font-style: italic;
 }
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.sobre-mini:hover:not(:disabled) {
+    transform: translateY(-7px) rotate(-1deg);
+
+    background:
+        linear-gradient(145deg, #fffaf3, #f4deda);
+
+    border-color: #b77e80;
+
+    box-shadow:
+        0 10px 17px #8b796333,
+        inset 0 0 0 3px #ffffff77;
+}
+
+.sobre-mini:hover:not(:disabled) .icono-sobre {
+    transform: scale(1.13) rotate(-5deg);
+    color: #a96e75;
+}
+
+/* EFECTO AL PRESIONAR */
+
+.sobre-mini:active:not(:disabled) {
+    transform: translateY(-2px) scale(0.97);
+}
+
+/* SOBRES BLOQUEADOS */
 
 .sobre-mini.bloqueado {
-    background: #e9dfd5;
-    color: #aa9b91;
+    background:
+        linear-gradient(145deg, #eee7dd, #e4d9ce);
+
+    border-color: #d4c7bb;
+    color: #a99b91;
+
     cursor: not-allowed;
-    opacity: 0.75;
-    box-shadow: none;
+    opacity: 0.8;
+
+    box-shadow:
+        0 2px 5px #8b796311,
+        inset 0 0 0 3px #ffffff44;
 }
 
-.sobre-mini.disponible {
-    background: #f3e0dc;
-    border-color: #c58f8a;
+.sobre-mini.bloqueado::before {
+    border-color: #d0c2b6;
 }
+
+.sobre-mini.bloqueado::after {
+    content: "✧";
+    color: #b9aaa0;
+}
+
+.sobre-mini.bloqueado .icono-sobre {
+    color: #aa9b91;
+    filter: none;
+}
+
+.sobre-mini.bloqueado .estado-sobre {
+    color: #a99b91;
+}
+
+/* MENSAJE FINAL */
 
 .mensaje-universo {
     text-align: center;
@@ -504,7 +619,7 @@ h1 span {
     color: #98766d;
 }
 
-/* ANIMACIÓN */
+/* ANIMACIÓN GENERAL */
 
 @keyframes aparecerCarta {
     from {
@@ -550,15 +665,19 @@ h1 span {
 
     .sobres-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
+        gap: 17px 12px;
     }
 
     .sobre-mini {
-        min-height: 110px;
+        min-height: 120px;
     }
 
     .sobre-mini .icono-sobre {
-        font-size: 30px;
+        font-size: 33px;
+    }
+
+    .sobre-mini .nombre-sobre {
+        font-size: 12px;
     }
 
     .primera-carta {
@@ -571,7 +690,9 @@ h1 span {
 }
 
 @media (max-width: 360px) {
+
     .sobres-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
 }
