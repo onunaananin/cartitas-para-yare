@@ -134,7 +134,7 @@ h1 span {
     transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-/* CARTA */
+/* CARTA DE INTRODUCCIÓN */
 
 .carta-saliendo {
     position: absolute;
@@ -172,16 +172,12 @@ h1 span {
     line-height: 1.7;
 }
 
-/* SALUDO */
-
 .carta-contenido .saludo {
     font-size: 19px;
     font-weight: bold;
     margin: 0;
     padding-top: 5px;
 }
-
-/* INTRODUCCIÓN OCULTA */
 
 .contenido-completo {
     display: none;
@@ -195,6 +191,27 @@ h1 span {
     display: block;
     margin-top: 18px;
     font-style: italic;
+}
+
+/* BOTÓN PARA PASAR A LA PRIMERA CARTA */
+
+.boton-carta {
+    display: block;
+    margin: 25px auto 10px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #b77e80;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.boton-carta:hover {
+    background: #985f66;
+    transform: scale(1.04);
 }
 
 /* ABRIR SOBRE */
@@ -218,7 +235,7 @@ h1 span {
     transform: translate(-50%, 0) rotate(-3deg);
 }
 
-/* DESPLEGAR CARTA */
+/* DESPLEGAR INTRODUCCIÓN */
 
 .carta-saliendo.desplegada {
     top: -180px;
@@ -228,8 +245,6 @@ h1 span {
     z-index: 8;
 }
 
-/* MOSTRAR INTRODUCCIÓN */
-
 .carta-saliendo.desplegada .contenido-completo {
     display: block;
 }
@@ -238,7 +253,7 @@ h1 span {
     margin-bottom: 18px;
 }
 
-/* TEXTOS */
+/* TEXTOS DE PORTADA */
 
 .texto-sobre {
     margin-top: 15px;
@@ -253,8 +268,6 @@ h1 span {
     font-style: italic;
     color: #98766d;
 }
-
-/* DECORACIONES */
 
 .decoracion {
     position: absolute;
@@ -280,11 +293,95 @@ h1 span {
     left: 55px;
 }
 
+/* PRIMERA CARTA */
+
+.universo-cartas {
+    display: none;
+    width: 100%;
+    max-width: 650px;
+    min-height: 650px;
+    padding: 35px 25px;
+    background: #f8f0e5;
+    border: 1px solid #d8c8b5;
+    box-shadow: 5px 8px 25px #8b796344;
+    animation: aparecerCarta 1s ease;
+}
+
+.primera-carta {
+    max-width: 540px;
+    margin: auto;
+    padding: 25px 20px;
+    background: #fff8ed;
+    border: 1px solid #e3d4c3;
+    box-shadow: 2px 3px 12px #8b796322;
+    color: #80645e;
+}
+
+.numero-carta {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a77b78;
+    margin-bottom: 22px;
+}
+
+.primera-carta h2 {
+    text-align: center;
+    font-size: clamp(25px, 6vw, 34px);
+    font-weight: normal;
+    color: #a96e75;
+    margin-bottom: 15px;
+}
+
+.separador {
+    text-align: center;
+    color: #bd8a87;
+    margin-bottom: 28px;
+}
+
+.texto-primera-carta {
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: left;
+}
+
+.texto-primera-carta p {
+    margin-bottom: 20px;
+}
+
+.texto-primera-carta .despedida {
+    text-align: center;
+    color: #a96e75;
+    font-size: 17px;
+    font-style: italic;
+}
+
+.final-carta {
+    text-align: center;
+    margin-top: 30px;
+    color: #a77b78;
+    font-style: italic;
+}
+
+@keyframes aparecerCarta {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* MÓVILES */
 
 @media (max-width: 600px) {
     body {
         padding: 15px;
+        align-items: flex-start;
     }
 
     .portada {
@@ -302,5 +399,17 @@ h1 span {
 
     .carta-saliendo.desplegada {
         width: min(280px, 85vw);
+    }
+
+    .universo-cartas {
+        padding: 20px 12px;
+    }
+
+    .primera-carta {
+        padding: 25px 17px;
+    }
+
+    .texto-primera-carta {
+        font-size: 14px;
     }
 }
