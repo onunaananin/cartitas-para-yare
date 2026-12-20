@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const sobresGrid = document.getElementById("sobresGrid");
 
     const volverCartas = document.getElementById("volverCartas");
+
     const reproductor = document.getElementById("reproductor");
 
     const progresoTexto = document.getElementById("progresoTexto");
@@ -39,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const canciones = {
         1: "https://onunaananin.github.io/cartitas-para-yare/Los%20Aut%C3%A9nticos%20Decadentes%20-%20Loco%20(Tu%20Forma%20De%20Ser).mp3",
-        2: "https://onunaananin.github.io/cartitas-para-yare/Mon-Laferte-Flaco.mp3"
+        2: "https://onunaananin.github.io/cartitas-para-yare/Mon-Laferte-Flaco.mp3.mp3"
     };
 
     function detenerCancion() {
@@ -141,6 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function actualizarUniverso() {
 
         progresoTexto.textContent = "12 de 12 cartas disponibles";
+
         barraProgreso.style.width = "100%";
 
         crearSobres();
@@ -171,9 +173,11 @@ document.addEventListener("DOMContentLoaded", function () {
         let carta;
 
         if (numero === 1) {
+
             carta = document.getElementById("contenidoCarta1");
 
         } else if (numero === 2) {
+
             carta = document.getElementById("contenidoCarta2");
 
         } else {
@@ -195,18 +199,18 @@ document.addEventListener("DOMContentLoaded", function () {
         if (canciones[numero]) {
 
             reproductor.src = canciones[numero];
+
             reproductor.volume = 1;
             reproductor.muted = false;
+
             reproductor.load();
 
             const reproduccion = reproductor.play();
 
             if (reproduccion !== undefined) {
-
                 reproduccion.catch(function (error) {
                     console.error("No se pudo reproducir la canción:", error);
                 });
-
             }
 
         }
