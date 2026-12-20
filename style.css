@@ -5,8 +5,6 @@
     box-sizing: border-box;
 }
 
-/* EVITAR QUE APAREZCAN ELEMENTOS OCULTOS */
-
 [hidden] {
     display: none !important;
 }
@@ -99,13 +97,7 @@ h1 span {
     position: absolute;
     inset: 0;
     background: #d6a6a0;
-    clip-path: polygon(
-        0 35%,
-        50% 75%,
-        100% 35%,
-        100% 100%,
-        0 100%
-    );
+    clip-path: polygon(0 35%, 50% 75%, 100% 35%, 100% 100%, 0 100%);
     z-index: 4;
 }
 
@@ -196,10 +188,9 @@ h1 span {
 .contenido-completo span {
     display: block;
     margin-top: 18px;
-    font-style: italic;
 }
 
-/* BOTÓN */
+/* BOTÓN INTRODUCCIÓN */
 
 .boton-carta {
     display: block;
@@ -259,8 +250,6 @@ h1 span {
     margin-bottom: 18px;
 }
 
-/* TEXTOS */
-
 .texto-sobre {
     margin-top: 15px;
     font-size: 14px;
@@ -301,18 +290,155 @@ h1 span {
     left: 55px;
 }
 
-/* PRIMERA CARTA */
+/* UNIVERSO DE CARTAS */
 
 .universo-cartas {
     width: 100%;
-    max-width: 650px;
+    max-width: 750px;
     min-height: 650px;
-    padding: 35px 25px;
+    padding: 45px 30px;
     background: #f8f0e5;
     border: 1px solid #d8c8b5;
     box-shadow: 5px 8px 25px #8b796344;
-    animation: aparecerCarta 1s ease;
+    animation: aparecerCarta 0.8s ease;
 }
+
+.titulo-universo {
+    text-align: center;
+    font-size: clamp(27px, 6vw, 38px);
+    font-weight: normal;
+    color: #a96e75;
+    margin-bottom: 15px;
+}
+
+.descripcion-universo {
+    max-width: 400px;
+    margin: auto;
+    text-align: center;
+    line-height: 1.8;
+    font-size: 15px;
+    color: #80645e;
+}
+
+/* CONTADOR Y PROGRESO */
+
+.progreso-contenedor {
+    max-width: 420px;
+    margin: 35px auto;
+    text-align: center;
+    color: #98766d;
+    font-size: 13px;
+}
+
+.barra-fondo {
+    width: 100%;
+    height: 7px;
+    background: #e8d9ce;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.barra-progreso {
+    height: 100%;
+    width: 8.333%;
+    background: #b77e80;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+#contadorTexto {
+    font-style: italic;
+}
+
+/* CUADRÍCULA DE SOBRES */
+
+.sobres-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 570px;
+    margin: 35px auto;
+}
+
+.sobre-mini {
+    min-height: 125px;
+    border: 1px solid #d8c3b3;
+    border-radius: 9px;
+    background: #f1e3d8;
+    color: #a96e75;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-family: Georgia, serif;
+    box-shadow: 2px 3px 8px #8b796322;
+}
+
+.sobre-mini:hover:not(:disabled) {
+    transform: translateY(-5px);
+    background: #f8e9e2;
+    box-shadow: 3px 6px 12px #8b796333;
+}
+
+.sobre-mini .icono-sobre {
+    font-size: 35px;
+    line-height: 1;
+}
+
+.sobre-mini .nombre-sobre {
+    font-size: 13px;
+}
+
+.sobre-mini .estado-sobre {
+    font-size: 11px;
+    color: #98766d;
+}
+
+.sobre-mini.bloqueado {
+    background: #e9dfd5;
+    color: #aa9b91;
+    cursor: not-allowed;
+    opacity: 0.75;
+    box-shadow: none;
+}
+
+.sobre-mini.disponible {
+    background: #f3e0dc;
+    border-color: #c58f8a;
+}
+
+.mensaje-universo {
+    text-align: center;
+    color: #98766d;
+    font-style: italic;
+    margin-top: 35px;
+    font-size: 14px;
+}
+
+/* BOTÓN VOLVER */
+
+.boton-volver {
+    display: block;
+    margin: 0 auto 25px 0;
+    padding: 10px 17px;
+    border: 1px solid #d5b8ae;
+    border-radius: 25px;
+    background: #f3e4dc;
+    color: #986b6c;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.boton-volver:hover {
+    background: #e9d4cd;
+}
+
+/* CARTAS */
 
 .primera-carta {
     max-width: 540px;
@@ -371,6 +497,13 @@ h1 span {
     font-style: italic;
 }
 
+.texto-pendiente {
+    text-align: center;
+    line-height: 1.9;
+    padding: 30px 10px;
+    color: #98766d;
+}
+
 /* ANIMACIÓN */
 
 @keyframes aparecerCarta {
@@ -412,7 +545,20 @@ h1 span {
     }
 
     .universo-cartas {
-        padding: 20px 12px;
+        padding: 30px 15px;
+    }
+
+    .sobres-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .sobre-mini {
+        min-height: 110px;
+    }
+
+    .sobre-mini .icono-sobre {
+        font-size: 30px;
     }
 
     .primera-carta {
@@ -421,5 +567,11 @@ h1 span {
 
     .texto-primera-carta {
         font-size: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .sobres-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
