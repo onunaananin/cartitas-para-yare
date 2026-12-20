@@ -22,11 +22,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const barraProgreso = document.getElementById("barraProgreso");
     const contadorTexto = document.getElementById("contadorTexto");
 
-    const DURACION_DIA = 24 * 60 * 60 * 1000;
-    const CLAVE_INICIO = "universoYareInicioV1";
-
     let pasoSobre = 0;
-    let intervaloContador = null;
 
     // BOTÓN PARA ABRIR EL SOBRE
 
@@ -113,40 +109,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // FECHA DE INICIO
-
-    function obtenerInicio() {
-
-        const guardado = localStorage.getItem(CLAVE_INICIO);
-
-        if (!guardado) return null;
-
-        const fecha = Number(guardado);
-
-        if (!Number.isFinite(fecha) || fecha <= 0) return null;
-
-        return fecha;
-    }
-
-    // CARTAS DESBLOQUEADAS
+    // LAS 12 CARTAS ESTÁN DISPONIBLES TEMPORALMENTE
 
     function cartasDesbloqueadas() {
-
-        const inicio = obtenerInicio();
-
-        if (!inicio) return 1;
-
-        const dias = Math.floor((Date.now() - inicio) / DURACION_DIA);
-
-        return Math.max(1, Math.min(12, dias + 1));
-    }
-
-    function iniciarContador() {
-
-        if (!obtenerInicio()) {
-            localStorage.setItem(CLAVE_INICIO, String(Date.now()));
-        }
-
+        return 12;
     }
 
     // CREAR LOS DOCE SOBRES
@@ -157,21 +123,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
         for (let numero = 1; numero <= 12; numero++) {
 
-            const disponible = numero <= cartasDesbloqueadas();
+            const disponible = true;
 
             const boton = document.createElement("button");
 
             boton.type = "button";
 
-            boton.className = disponible
-                ? "sobre-mini disponible"
-                : "sobre-mini bloqueado";
+            boton.className = "sobre-mini disponible";
 
-            boton.disabled = !disponible;
+            boton.disabled = false;
 
             const icono = document.createElement("span");
             icono.className = "icono-sobre";
-            icono.textContent = disponible ? "✉" : "🔒";
+            icono.textContent = "✉";
 
             const nombre = document.createElement("span");
             nombre.className = "nombre-sobre";
@@ -179,17 +143,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const estado = document.createElement("span");
             estado.className = "estado-sobre";
-            estado.textContent = disponible ? "Disponible" : "Por abrir";
+            estado.textContent = "Disponible";
 
             boton.append(icono, nombre, estado);
 
-            if (disponible) {
-
-                boton.addEventListener("click", function () {
-                    abrirCarta(numero);
-                });
-
-            }
+            boton.addEventListener("click", function () {
+                abrirCarta(numero);
+            });
 
             sobresGrid.appendChild(boton);
 
@@ -201,42 +161,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function actualizarUniverso() {
 
-        const disponibles = cartasDesbloqueadas();
+        progresoTexto.textContent = "12 de 12 cartas disponibles";
 
-        progresoTexto.textContent =
-            disponibles + " de 12 cartas disponibles";
-
-        barraProgreso.style.width =
-            (disponibles / 12 * 100) + "%";
+        barraProgreso.style.width = "100%";
 
         crearSobres();
 
-        const inicio = obtenerInicio();
-
-        if (!inicio) {
-            contadorTexto.textContent =
-                "Tu primera carta espera por ti. 🤍";
-            return;
-        }
-
-        if (disponibles >= 12) {
-            contadorTexto.textContent =
-                "Las doce cartas están disponibles. 🤍";
-            return;
-        }
-
-        const siguiente = inicio + disponibles * DURACION_DIA;
-        const restante = Math.max(0, siguiente - Date.now());
-
-        const horas = Math.floor(restante / 3600000);
-        const minutos = Math.floor((restante % 3600000) / 60000);
-        const segundos = Math.floor((restante % 60000) / 1000);
-
         contadorTexto.textContent =
-            "Tu siguiente carta llegará en " +
-            String(horas).padStart(2, "0") + ":" +
-            String(minutos).padStart(2, "0") + ":" +
-            String(segundos).padStart(2, "0");
+            "Todas nuestras cartitas están esperando por ti. 🤍";
 
     }
 
@@ -249,23 +181,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         actualizarUniverso();
 
-        if (intervaloContador) {
-            clearInterval(intervaloContador);
-        }
-
-        intervaloContador = setInterval(actualizarUniverso, 1000);
-
     }
 
     // ABRIR CARTA
 
     function abrirCarta(numero) {
 
-        if (numero > cartasDesbloqueadas()) return;
-
-        if (numero === 1) {
-            iniciarContador();
-        }
+        if (numero < 1 || numero > 12) return;
 
         detenerCancion();
 
