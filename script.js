@@ -36,6 +36,9 @@ document.addEventListener("DOMContentLoaded", function () {
         boxShadow: "2px 3px 8px #8b796344"
     });
 
+
+    // CANCIONES DE LAS CARTAS
+
     const canciones = {
 
         1: "https://onunaananin.github.io/cartitas-para-yare/Los%20Aut%C3%A9nticos%20Decadentes%20-%20Loco%20(Tu%20Forma%20De%20Ser).mp3",
@@ -48,10 +51,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         5: "https://onunaananin.github.io/cartitas-para-yare/Latin%20Mafia%20-%20vivo%20si%20me%20exiges.mp3",
 
-        6: "https://onunaananin.github.io/cartitas-para-yare/Luis%20Miguel%20-%20Motivos.mp3"
+        6: "https://onunaananin.github.io/cartitas-para-yare/Luis%20Miguel%20-%20Motivos.mp3",
+
+        7: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Leah%20Nobel%20-%20Beginning%20Middle%20End%20(From%20The%20Netflix%20Film%20_To%20All%20The%20Boys_%20Always%20and%20Forever_).mp3"
 
     };
 
+
+    // DETENER LA CANCIÓN ACTUAL
 
     function detenerCancion() {
 
@@ -62,6 +69,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    // ABRIR EL SOBRE DE INTRODUCCIÓN
 
     textoSobre.addEventListener("click", function () {
 
@@ -104,6 +113,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
+    // ENTRAR AL UNIVERSO DE CARTAS
+
     botonPrimeraCarta.addEventListener("click", function (evento) {
 
         evento.stopPropagation();
@@ -120,6 +131,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+
+    // CREAR LOS DOCE SOBRES
 
     function crearSobres() {
 
@@ -164,6 +177,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    // ACTUALIZAR EL UNIVERSO
+
     function actualizarUniverso() {
 
         progresoTexto.textContent = "12 de 12 cartas disponibles";
@@ -187,6 +202,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    // ABRIR UNA CARTA
 
     function abrirCarta(numero) {
 
@@ -223,6 +240,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             carta = document.getElementById("contenidoCarta6");
 
+        } else if (numero === 7) {
+
+            carta = document.getElementById("contenidoCarta7");
+
         } else {
 
             carta = document.getElementById("contenidoCartaPendiente");
@@ -235,9 +256,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+        if (!carta) {
+
+            console.error("No se encontró el contenido de la carta " + numero);
+            return;
+
+        }
+
         carta.hidden = false;
 
         window.scrollTo({ top: 0, behavior: "smooth" });
+
+
+        // REPRODUCIR LA CANCIÓN DE LA CARTA
 
         if (canciones[numero]) {
 
@@ -268,6 +299,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    // OCULTAR TODAS LAS CARTAS
+
     function ocultarTodasLasCartas() {
 
         document.querySelectorAll(".contenido-carta").forEach(function (carta) {
@@ -278,6 +311,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    // DETENER LA CANCIÓN AL REGRESAR
 
     document.addEventListener("click", function (evento) {
 
@@ -298,6 +333,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+
+    // INICIAR EL UNIVERSO
 
     actualizarUniverso();
 
