@@ -39,28 +39,38 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     const canciones = {
+
         1: "https://onunaananin.github.io/cartitas-para-yare/Los%20Aut%C3%A9nticos%20Decadentes%20-%20Loco%20(Tu%20Forma%20De%20Ser).mp3",
-        2: "https://onunaananin.github.io/cartitas-para-yare/Mon-Laferte-Flaco.mp3.mp3"
+
+        2: "https://onunaananin.github.io/cartitas-para-yare/Mon-Laferte-Flaco.mp3.mp3",
+
+        3: "https://onunaananin.github.io/cartitas-para-yare/La%20Rondalla%20De%20Saltillo%20-%20%C2%BFHasta%20D%C3%B3nde%20Te%20Quiero_.mp3"
+
     };
 
     function detenerCancion() {
+
         reproductor.pause();
         reproductor.currentTime = 0;
         reproductor.removeAttribute("src");
         reproductor.load();
+
     }
 
     textoSobre.addEventListener("click", function () {
 
         if (pasoSobre === 0) {
+
             contenedorSobre.classList.add("abierto");
             textoSobre.textContent = "Desplegar mi carta 🤍";
             pasoSobre = 1;
 
         } else if (pasoSobre === 1) {
+
             cartaIntro.classList.add("desplegada");
             textoSobre.textContent = "Bienvenida, mi niña 🤍";
             pasoSobre = 2;
+
         }
 
     });
@@ -71,14 +81,17 @@ document.addEventListener("DOMContentLoaded", function () {
         if (evento.target.closest("#textoSobre")) return;
 
         if (pasoSobre === 0) {
+
             contenedorSobre.classList.add("abierto");
             textoSobre.textContent = "Desplegar mi carta 🤍";
             pasoSobre = 1;
 
         } else if (pasoSobre === 1) {
+
             cartaIntro.classList.add("desplegada");
             textoSobre.textContent = "Bienvenida, mi niña 🤍";
             pasoSobre = 2;
+
         }
 
     });
@@ -130,7 +143,9 @@ document.addEventListener("DOMContentLoaded", function () {
             boton.append(icono, nombre, estado);
 
             boton.addEventListener("click", function () {
+
                 abrirCarta(numero);
+
             });
 
             sobresGrid.appendChild(boton);
@@ -180,6 +195,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             carta = document.getElementById("contenidoCarta2");
 
+        } else if (numero === 3) {
+
+            carta = document.getElementById("contenidoCarta3");
+
         } else {
 
             carta = document.getElementById("contenidoCartaPendiente");
@@ -208,9 +227,16 @@ document.addEventListener("DOMContentLoaded", function () {
             const reproduccion = reproductor.play();
 
             if (reproduccion !== undefined) {
+
                 reproduccion.catch(function (error) {
-                    console.error("No se pudo reproducir la canción:", error);
+
+                    console.error(
+                        "No se pudo reproducir la canción:",
+                        error
+                    );
+
                 });
+
             }
 
         }
@@ -220,7 +246,9 @@ document.addEventListener("DOMContentLoaded", function () {
     function ocultarTodasLasCartas() {
 
         document.querySelectorAll(".contenido-carta").forEach(function (carta) {
+
             carta.hidden = true;
+
         });
 
     }
