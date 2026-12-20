@@ -9,7 +9,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const textoSobre = document.getElementById("textoSobre");
 
     const botonPrimeraCarta = document.getElementById("irPrimeraCarta");
-
     const listaCartas = document.getElementById("listaCartas");
     const lectorCartas = document.getElementById("lectorCartas");
     const sobresGrid = document.getElementById("sobresGrid");
@@ -17,7 +16,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const volverCartas = document.getElementById("volverCartas");
 
     const reproductor = document.getElementById("reproductor");
-
     const progresoTexto = document.getElementById("progresoTexto");
     const barraProgreso = document.getElementById("barraProgreso");
     const contadorTexto = document.getElementById("contadorTexto");
@@ -44,7 +42,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         2: "https://onunaananin.github.io/cartitas-para-yare/Mon-Laferte-Flaco.mp3.mp3",
 
-        3: "https://onunaananin.github.io/cartitas-para-yare/La%20Rondalla%20De%20Saltillo%20-%20%C2%BFHasta%20D%C3%B3nde%20Te%20Quiero_.mp3"
+        3: "https://onunaananin.github.io/cartitas-para-yare/La%20Rondalla%20De%20Saltillo%20-%20%C2%BFHasta%20D%C3%B3nde%20Te%20Quiero_.mp3",
+
+        4: "https://onunaananin.github.io/cartitas-para-yare/Mon%20Laferte%20-%20Amor%20Completo.mp3"
 
     };
 
@@ -198,6 +198,10 @@ document.addEventListener("DOMContentLoaded", function () {
         } else if (numero === 3) {
 
             carta = document.getElementById("contenidoCarta3");
+
+        } else if (numero === 4) {
+
+            carta = document.getElementById("contenidoCarta4");
 
         } else {
 
