@@ -28,6 +28,12 @@ document.addEventListener("DOMContentLoaded", function () {
     let pasoSobre = 0;
     let intervaloContador = null;
 
+    // DETENER LA CANCIÓN
+    function detenerCancion() {
+        reproductor.pause();
+        reproductor.currentTime = 0;
+    }
+
     // BOTÓN VISIBLE PARA ABRIR EL SOBRE
     textoSobre.textContent = "Abrir sobre 💌";
 
@@ -81,6 +87,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // ENTRAR AL UNIVERSO
     botonPrimeraCarta.addEventListener("click", function (evento) {
         evento.stopPropagation();
+
+        detenerCancion();
 
         portada.style.display = "none";
         universo.hidden = false;
@@ -238,6 +246,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         window.scrollTo({ top: 0, behavior: "smooth" });
 
+        detenerCancion();
+
         if (canciones[numero]) {
             reproductor.src = canciones[numero];
             reproductor.load();
@@ -246,7 +256,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 console.error("Error de reproducción:", error);
             });
         } else {
-            reproductor.pause();
             reproductor.removeAttribute("src");
             reproductor.load();
         }
@@ -258,8 +267,9 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // VOLVER A LOS SOBRES
+    // VOLVER A LOS SOBRES Y DETENER LA CANCIÓN
     volverCartas.addEventListener("click", function () {
+        detenerCancion();
         mostrarUniverso();
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
