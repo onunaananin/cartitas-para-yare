@@ -44,9 +44,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         3: "https://onunaananin.github.io/cartitas-para-yare/La%20Rondalla%20De%20Saltillo%20-%20%C2%BFHasta%20D%C3%B3nde%20Te%20Quiero_.mp3",
 
-        4: "https://onunaananin.github.io/cartitas-para-yare/Mon%20Laferte%20-%20Amor%20Completo.mp3"
+        4: "https://onunaananin.github.io/cartitas-para-yare/Mon%20Laferte%20-%20Amor%20Completo.mp3",
+
+        5: "https://onunaananin.github.io/cartitas-para-yare/Latin%20Mafia%20-%20vivo%20si%20me%20exiges.mp3"
 
     };
+
 
     function detenerCancion() {
 
@@ -56,6 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
         reproductor.load();
 
     }
+
 
     textoSobre.addEventListener("click", function () {
 
@@ -74,6 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
     });
+
 
     contenedorSobre.addEventListener("click", function (evento) {
 
@@ -96,6 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+
     botonPrimeraCarta.addEventListener("click", function (evento) {
 
         evento.stopPropagation();
@@ -111,6 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
         window.scrollTo({ top: 0, behavior: "smooth" });
 
     });
+
 
     function crearSobres() {
 
@@ -154,6 +161,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
     function actualizarUniverso() {
 
         progresoTexto.textContent = "12 de 12 cartas disponibles";
@@ -167,6 +175,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
     function mostrarUniverso() {
 
         listaCartas.hidden = false;
@@ -175,6 +184,7 @@ document.addEventListener("DOMContentLoaded", function () {
         actualizarUniverso();
 
     }
+
 
     function abrirCarta(numero) {
 
@@ -202,6 +212,10 @@ document.addEventListener("DOMContentLoaded", function () {
         } else if (numero === 4) {
 
             carta = document.getElementById("contenidoCarta4");
+
+        } else if (numero === 5) {
+
+            carta = document.getElementById("contenidoCarta5");
 
         } else {
 
@@ -247,6 +261,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
     function ocultarTodasLasCartas() {
 
         document.querySelectorAll(".contenido-carta").forEach(function (carta) {
@@ -256,6 +271,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
+
 
     document.addEventListener("click", function (evento) {
 
@@ -267,6 +283,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }, true);
 
+
     volverCartas.addEventListener("click", function () {
 
         mostrarUniverso();
@@ -274,6 +291,7 @@ document.addEventListener("DOMContentLoaded", function () {
         window.scrollTo({ top: 0, behavior: "smooth" });
 
     });
+
 
     actualizarUniverso();
 
