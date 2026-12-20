@@ -1,6 +1,8 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    // ELEMENTOS PRINCIPALES
+
     const portada = document.getElementById("portada");
     const universo = document.getElementById("universoCartas");
 
@@ -9,35 +11,21 @@ document.addEventListener("DOMContentLoaded", function () {
     const textoSobre = document.getElementById("textoSobre");
 
     const botonPrimeraCarta = document.getElementById("irPrimeraCarta");
+
     const listaCartas = document.getElementById("listaCartas");
-    const lectorCartas = document.getElementById("lectorCartas");
+    const lector = document.getElementById("lectorCartas");
+    const botonVolver = document.getElementById("volverCartas");
+
     const sobresGrid = document.getElementById("sobresGrid");
-
-    const volverCartas = document.getElementById("volverCartas");
-
     const reproductor = document.getElementById("reproductor");
+
     const progresoTexto = document.getElementById("progresoTexto");
     const barraProgreso = document.getElementById("barraProgreso");
     const contadorTexto = document.getElementById("contadorTexto");
 
     let pasoSobre = 0;
 
-    textoSobre.textContent = "Abrir sobre 💌";
-
-    Object.assign(textoSobre.style, {
-        cursor: "pointer",
-        background: "#b77e80",
-        color: "#fff",
-        padding: "12px 25px",
-        borderRadius: "25px",
-        fontStyle: "normal",
-        display: "inline-block",
-        marginTop: "20px",
-        boxShadow: "2px 3px 8px #8b796344"
-    });
-
-
-    // CANCIONES DE LAS CARTAS
+    // CANCIONES DE CADA CARTA
 
     const canciones = {
 
@@ -55,14 +43,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
         7: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Leah%20Nobel%20-%20Beginning%20Middle%20End%20(From%20The%20Netflix%20Film%20_To%20All%20The%20Boys_%20Always%20and%20Forever_).mp3",
 
-        8: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Strawberry%20Guy%20-%20Mrs%20Magic%20(Strings%20Version).mp3"
+        8: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Strawberry%20Guy%20-%20Mrs%20Magic%20(Strings%20Version).mp3",
+
+        9: "https://raw.githubusercontent.com/onunaananin/cartitas-para-yare/main/Carla%20Morrison%20-%20Compartir.mp3"
 
     };
 
 
-    // DETENER LA CANCIÓN ACTUAL
+    // DETENER CANCIÓN
 
     function detenerCancion() {
+
+        if (!reproductor) return;
 
         reproductor.pause();
         reproductor.currentTime = 0;
@@ -72,235 +64,150 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // ABRIR EL SOBRE DE INTRODUCCIÓN
+    // REPRODUCIR CANCIÓN
 
-    textoSobre.addEventListener("click", function () {
-
-        if (pasoSobre === 0) {
-
-            contenedorSobre.classList.add("abierto");
-            textoSobre.textContent = "Desplegar mi carta 🤍";
-            pasoSobre = 1;
-
-        } else if (pasoSobre === 1) {
-
-            cartaIntro.classList.add("desplegada");
-            textoSobre.textContent = "Bienvenida, mi niña 🤍";
-            pasoSobre = 2;
-
-        }
-
-    });
-
-
-    contenedorSobre.addEventListener("click", function (evento) {
-
-        if (evento.target.closest("#irPrimeraCarta")) return;
-        if (evento.target.closest("#textoSobre")) return;
-
-        if (pasoSobre === 0) {
-
-            contenedorSobre.classList.add("abierto");
-            textoSobre.textContent = "Desplegar mi carta 🤍";
-            pasoSobre = 1;
-
-        } else if (pasoSobre === 1) {
-
-            cartaIntro.classList.add("desplegada");
-            textoSobre.textContent = "Bienvenida, mi niña 🤍";
-            pasoSobre = 2;
-
-        }
-
-    });
-
-
-    // ENTRAR AL UNIVERSO DE CARTAS
-
-    botonPrimeraCarta.addEventListener("click", function (evento) {
-
-        evento.stopPropagation();
+    function reproducirCancion(numero) {
 
         detenerCancion();
 
-        portada.style.display = "none";
-        universo.hidden = false;
-        universo.style.display = "block";
+        const cancion = canciones[numero];
 
-        mostrarUniverso();
+        if (!cancion || !reproductor) return;
 
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        reproductor.src = cancion;
+        reproductor.load();
 
-    });
+        reproductor.play().catch(function (error) {
 
+            console.log("No se pudo reproducir la canción:", error);
 
-    // CREAR LOS DOCE SOBRES
-
-    function crearSobres() {
-
-        sobresGrid.innerHTML = "";
-
-        for (let numero = 1; numero <= 12; numero++) {
-
-            const boton = document.createElement("button");
-
-            boton.type = "button";
-            boton.className = "sobre-mini disponible";
-            boton.disabled = false;
-
-            boton.style.opacity = "1";
-            boton.style.cursor = "pointer";
-            boton.style.filter = "none";
-
-            const icono = document.createElement("span");
-            icono.className = "icono-sobre";
-            icono.textContent = "✉";
-
-            const nombre = document.createElement("span");
-            nombre.className = "nombre-sobre";
-            nombre.textContent = "Carta " + String(numero).padStart(2, "0");
-
-            const estado = document.createElement("span");
-            estado.className = "estado-sobre";
-            estado.textContent = "Disponible";
-
-            boton.append(icono, nombre, estado);
-
-            boton.addEventListener("click", function () {
-
-                abrirCarta(numero);
-
-            });
-
-            sobresGrid.appendChild(boton);
-
-        }
+        });
 
     }
 
 
-    // ACTUALIZAR EL UNIVERSO
+    // SOBRE DE INTRODUCCIÓN
 
-    function actualizarUniverso() {
+    if (contenedorSobre) {
 
-        progresoTexto.textContent = "12 de 12 cartas disponibles";
+        contenedorSobre.addEventListener("click", function (evento) {
 
-        barraProgreso.style.width = "100%";
+            if (evento.target.closest("#irPrimeraCarta")) return;
 
-        crearSobres();
+            pasoSobre++;
 
-        contadorTexto.textContent =
-            "Todas nuestras cartitas están esperando por ti. 🤍";
+            if (pasoSobre === 1) {
 
-    }
-
-
-    function mostrarUniverso() {
-
-        listaCartas.hidden = false;
-        lectorCartas.hidden = true;
-
-        actualizarUniverso();
-
-    }
-
-
-    // ABRIR UNA CARTA
-
-    function abrirCarta(numero) {
-
-        detenerCancion();
-
-        listaCartas.hidden = true;
-        lectorCartas.hidden = false;
-
-        ocultarTodasLasCartas();
-
-        let carta;
-
-        if (numero === 1) {
-
-            carta = document.getElementById("contenidoCarta1");
-
-        } else if (numero === 2) {
-
-            carta = document.getElementById("contenidoCarta2");
-
-        } else if (numero === 3) {
-
-            carta = document.getElementById("contenidoCarta3");
-
-        } else if (numero === 4) {
-
-            carta = document.getElementById("contenidoCarta4");
-
-        } else if (numero === 5) {
-
-            carta = document.getElementById("contenidoCarta5");
-
-        } else if (numero === 6) {
-
-            carta = document.getElementById("contenidoCarta6");
-
-        } else if (numero === 7) {
-
-            carta = document.getElementById("contenidoCarta7");
-
-        } else if (numero === 8) {
-
-            carta = document.getElementById("contenidoCarta8");
-
-        } else {
-
-            carta = document.getElementById("contenidoCartaPendiente");
-
-            document.getElementById("numeroCartaPendiente").textContent =
-                "CARTA " + String(numero).padStart(2, "0");
-
-            document.getElementById("tituloCartaPendiente").textContent =
-                "Un pedacito de mi corazón 🤍";
-
-        }
-
-        if (!carta) {
-
-            console.error("No se encontró el contenido de la carta " + numero);
-            return;
-
-        }
-
-        carta.hidden = false;
-
-        window.scrollTo({ top: 0, behavior: "smooth" });
-
-
-        // REPRODUCIR LA CANCIÓN DE LA CARTA
-
-        if (canciones[numero]) {
-
-            reproductor.src = canciones[numero];
-
-            reproductor.volume = 1;
-            reproductor.muted = false;
-
-            reproductor.load();
-
-            const reproduccion = reproductor.play();
-
-            if (reproduccion !== undefined) {
-
-                reproduccion.catch(function (error) {
-
-                    console.error(
-                        "No se pudo reproducir la canción:",
-                        error
-                    );
-
-                });
+                textoSobre.textContent = "Un pequeño universo para ti 🤍";
 
             }
 
+            else if (pasoSobre === 2) {
+
+                textoSobre.textContent = "Con todo mi amor, para Yare 💗";
+
+            }
+
+            else if (pasoSobre >= 3) {
+
+                if (cartaIntro) {
+                    cartaIntro.classList.add("mostrar");
+                }
+
+                textoSobre.textContent = "Lee mi cartita, mi niña 💌";
+
+            }
+
+        });
+
+    }
+
+
+    // ENTRAR AL UNIVERSO
+
+    if (botonPrimeraCarta) {
+
+        botonPrimeraCarta.addEventListener("click", function (evento) {
+
+            evento.stopPropagation();
+
+            if (portada) {
+                portada.hidden = true;
+            }
+
+            if (universo) {
+                universo.hidden = false;
+            }
+
+            actualizarUniverso();
+
+        });
+
+    }
+
+
+    // CREAR LOS 12 SOBRES
+
+    function crearSobres() {
+
+        if (!sobresGrid) return;
+
+        sobresGrid.innerHTML = "";
+
+        for (let i = 1; i <= 12; i++) {
+
+            const sobre = document.createElement("button");
+
+            sobre.type = "button";
+            sobre.className = "sobre";
+
+            sobre.innerHTML = `
+                <span class="numeroSobre">
+                    ${String(i).padStart(2, "0")}
+                </span>
+
+                <span class="iconoSobre">
+                    💌
+                </span>
+            `;
+
+            sobre.addEventListener("click", function () {
+
+                abrirCarta(i);
+
+            });
+
+            sobresGrid.appendChild(sobre);
+
         }
+
+    }
+
+
+    // ACTUALIZAR PROGRESO
+
+    function actualizarUniverso() {
+
+        if (progresoTexto) {
+
+            progresoTexto.textContent = "9 de 12 cartas disponibles";
+
+        }
+
+        if (barraProgreso) {
+
+            barraProgreso.style.width = "75%";
+
+        }
+
+        if (contadorTexto) {
+
+            contadorTexto.textContent =
+                "Nueve pedacitos de mi corazón esperan por ti. 🤍";
+
+        }
+
+        crearSobres();
 
     }
 
@@ -312,35 +219,119 @@ document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll(".contenido-carta").forEach(function (carta) {
 
             carta.hidden = true;
+            carta.style.display = "";
 
         });
 
     }
 
 
-    // DETENER LA CANCIÓN AL REGRESAR
+    // ABRIR UNA CARTA
 
-    document.addEventListener("click", function (evento) {
+    function abrirCarta(numero) {
 
-        const boton = evento.target.closest("#volverCartas");
+        ocultarTodasLasCartas();
 
-        if (!boton) return;
+        let carta = document.getElementById("contenidoCarta" + numero);
 
-        detenerCancion();
+        // CARTAS QUE TODAVÍA NO EXISTEN
 
-    }, true);
+        if (numero > 9) {
+
+            carta = document.getElementById("contenidoCartaPendiente");
+
+            const numeroPendiente =
+                document.getElementById("numeroCartaPendiente");
+
+            const tituloPendiente =
+                document.getElementById("tituloCartaPendiente");
+
+            if (numeroPendiente) {
+
+                numeroPendiente.textContent =
+                    "CARTA " + String(numero).padStart(2, "0");
+
+            }
+
+            if (tituloPendiente) {
+
+                tituloPendiente.textContent =
+                    "Un pedacito de mi corazón todavía por descubrir 🤍";
+
+            }
+
+        }
+
+        // MOSTRAR CARTA
+
+        if (carta) {
+
+            carta.hidden = false;
+            carta.style.display = "block";
+
+        }
+
+        // CAMBIAR PANTALLA
+
+        if (universo) {
+            universo.hidden = true;
+        }
+
+        if (lector) {
+            lector.hidden = false;
+        }
+
+        // REPRODUCIR CANCIÓN CORRESPONDIENTE
+
+        if (numero <= 9) {
+
+            reproducirCancion(numero);
+
+        } else {
+
+            detenerCancion();
+
+        }
+
+        // SUBIR AL INICIO DEL LECTOR
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
 
 
-    volverCartas.addEventListener("click", function () {
+    // VOLVER A LOS SOBRES
 
-        mostrarUniverso();
+    if (botonVolver) {
 
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        botonVolver.addEventListener("click", function () {
 
-    });
+            detenerCancion();
+
+            ocultarTodasLasCartas();
+
+            if (lector) {
+                lector.hidden = true;
+            }
+
+            if (universo) {
+                universo.hidden = false;
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+    }
 
 
-    // INICIAR EL UNIVERSO
+    // INICIAR UNIVERSO
 
     actualizarUniverso();
 
