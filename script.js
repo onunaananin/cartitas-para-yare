@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
     // ELEMENTOS
@@ -28,27 +27,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const unDia = 24 * 60 * 60 * 1000;
     const fechasDesbloqueo = [];
 
-    // Cartas 1 a 11: del 20 al 30 de diciembre,
-    // todos los días a las 6:00 p. m.
+    // La carta 1 siempre está desbloqueada.
+    // Cartas 2 a 11: del 21 al 30 de diciembre,
+    // todos los días a las 9:00 a. m.
 
-    for (let numero = 0; numero < 11; numero++) {
+    for (let numero = 0; numero < 10; numero++) {
 
         fechasDesbloqueo.push(
-            Date.UTC(2026, 11, 21, 0, 0, 0) + (numero * unDia)
+            Date.UTC(2026, 11, 21, 15, 0, 0) + (numero * unDia)
         );
 
     }
 
-    // Carta 12: 31 de diciembre a las 12:00 a. m.
+    // Carta 12: 31 de diciembre a las 9:00 a. m.
     fechasDesbloqueo.push(
-        Date.UTC(2026, 11, 31, 6, 0, 0)
+        Date.UTC(2026, 11, 31, 15, 0, 0)
     );
 
     function obtenerCartasDesbloqueadas() {
 
         const ahora = Date.now();
 
-        return fechasDesbloqueo.filter(
+        // La primera carta siempre permanece abierta.
+        return 1 + fechasDesbloqueo.filter(
             fecha => ahora >= fecha
         ).length;
 
@@ -205,7 +206,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        const siguienteFecha = fechasDesbloqueo[desbloqueadas];
+        // La siguiente fecha corresponde a la siguiente
+        // carta que todavía no está desbloqueada.
+        const siguienteFecha = fechasDesbloqueo[desbloqueadas - 1];
         const diferencia = siguienteFecha - Date.now();
 
         const dias = Math.floor(
